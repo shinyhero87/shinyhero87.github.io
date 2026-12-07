@@ -18,6 +18,10 @@ Current coursework: Object-Oriented Programming and Discrete Structures. Planned
 
 ## Projects — work in progress
 
+### Snake Game
+Java Swing desktop game with easy and hard modes, queued keyboard input, linked-list movement, collision detection, scoring, and increasing speed in hard mode.
+[Completed source and run instructions](projects/snake/README.md)
+
 ### Warehouse Inventory System
 Java classes and arrays model receiving, shipping, quantities, and inventory limits. Challenge and learning focus: consistent inventory rules and input validation. Source link forthcoming.
 

@@ -207,18 +207,18 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
       <p class="intro">Explore coursework in Java, desktop game development, and web development. Each project includes technical notes on its design, testing strategy, and lessons learned.</p>
       <div class="grid">
         <article class="card featured"><div class="kicker">Game development</div><h3>Snake Game</h3><p>A desktop Snake game built with a teammate using Java Swing. Includes a start menu, easy and hard modes, keyboard input, score tracking, collision detection, and increasing speed in hard mode.</p>
-          <p><strong>My contribution.</strong> I built the graphical interface and collaborated with my teammate across the game. I helped draw the snake and worked on the array that tracked its length. Working on both the interface and the game logic meant coordinating how the display reflected the game state.</p>
+          <p><strong>My contribution.</strong> I built the graphical interface and collaborated with my teammate across the game. I helped draw the snake and worked on the data structure that tracked its length. Working on both the interface and the game logic meant coordinating how the display reflected the game state.</p>
           <details class="project-notes">
             <summary>Technical notes</summary>
             <dl>
               <dt>Challenge</dt><dd>Keep keyboard input, movement, and collision detection in sync as the snake speeds up.</dd>
-              <dt>Design decisions</dt><dd>Use Java Swing for the desktop interface and keyboard events. Track the snake’s length in an array so the display can reflect its growth, and adjust the pace according to the selected difficulty.</dd>
+              <dt>Design decisions</dt><dd>Use Java Swing for the desktop interface and keyboard events. Track the snake’s segment coordinates in linked lists, queue direction changes for each timer tick, and adjust the pace according to the selected difficulty.</dd>
               <dt>Testing strategy</dt><dd>Play both modes and check direction changes, food pickup, score increments, wall and body collisions, and the speed increase in hard mode.</dd>
               <dt>Key takeaway</dt><dd>Small changes to when input is read, movement is applied, or collisions are checked can change the outcome of a game update.</dd>
             </dl>
           </details>
-          <div class="tagline"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Event handling</span><span class="tag">Arrays</span></div><a class="cardlink" href="https://github.com/DevHelix/CS143-Group-Project" target="_blank" rel="noopener noreferrer">Early team repository ↗</a>
-          <p class="status">Contains the project outline. Completed source pending.</p>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Event handling</span><span class="tag">Linked lists</span></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View completed game &amp; run instructions ↗</a><a class="cardlink" href="https://github.com/DevHelix/CS143-Group-Project" target="_blank" rel="noopener noreferrer">Early team repository ↗</a>
+          <p class="status">Full Java source available · Java 21 desktop application</p>
         </article>
         <article class="card featured"><div class="kicker">Object-oriented programming</div><h3>Warehouse Inventory System</h3><p>Models receiving and shipping pallets using item codes, arrays, and per-item storage limits. Includes a separate assignment test program.</p>
           <details class="project-notes">
