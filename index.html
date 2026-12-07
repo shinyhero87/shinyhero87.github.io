@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Blake LaCroix's computer science portfolio: Java applications, web development, and systems engineering interests.">
-  <meta name="theme-color" content="#f3eadb">
+  <meta name="theme-color" content="#251e1b">
   <title>Blake LaCroix | Software Engineering Portfolio</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#17263a;--text:#ecf3fc;--muted:#a9bad0;--blue:#73b8ff;--line:#2c4058;--mint:#6be1bc}
@@ -81,9 +81,7 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
 #warehouse-result{color:var(--mint);min-height:1.6em}
 
 /* Workshop palette and surfaces */
-:root{color-scheme:light;--bg:#f3eadb;--panel:#faf3e8;--panel2:#e6d7c2;--text:#35281f;--muted:#645246;--line:#beaa91;--mint:#884124;--blue:#783b29;--ink-on-accent:#fff6e8;--wood:#b78053;--glow:#cc915126}
-:root[data-palette="rose"]{--bg:#f2e5df;--panel:#fcf2ed;--panel2:#e6cfc8;--text:#3e292b;--muted:#694e50;--line:#c6a6a0;--mint:#843f49;--blue:#743641;--wood:#af7767;--glow:#bb787c26}
-:root[data-palette="walnut"]{color-scheme:dark;--bg:#251e1b;--panel:#302823;--panel2:#42352d;--text:#f0e1ce;--muted:#d3bda9;--line:#816a58;--mint:#edb68b;--blue:#f3c8a4;--ink-on-accent:#332217;--wood:#825936;--glow:#edb68b12}
+:root{color-scheme:dark;--bg:#251e1b;--panel:#302823;--panel2:#42352d;--text:#f0e1ce;--muted:#d3bda9;--line:#816a58;--mint:#edb68b;--blue:#f3c8a4;--ink-on-accent:#332217;--wood:#825936;--glow:#edb68b12}
 body::before{background:radial-gradient(600px circle at var(--mouse-x,60vw) var(--mouse-y,25vh),var(--glow),transparent 85%)}
 ::selection{background:var(--mint);color:var(--ink-on-accent)}
 .topbar,dialog,.version-card,.spotlight-toggle{background:var(--panel);border-color:var(--line);color:var(--text)}
@@ -113,7 +111,6 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 .notebook{width:clamp(44px,5vw,60px);border-radius:3px 7px 5px 3px;border-left:6px solid #62402f;background:#994f37;box-shadow:inset -2px -5px #dfc5a0;transform:rotate(-7deg)}
 .notebook:before{content:"";position:absolute;inset:14px 9px auto;height:18px;background:repeating-linear-gradient(#efdfc3 0 6px,#b3987a 7px)}
 .folder{height:46px;margin-top:24px;border-radius:3px;background:#ad743e}.folder:before{content:"";position:absolute;top:-7px;left:0;width:44%;height:9px;border-radius:4px 4px 0 0;background:#ad743e}.folder i{position:absolute;inset:4px 5px;background:#fff0d9;transform:rotate(-7deg)}.folder:after{content:"";position:absolute;inset:9px -2px 0;border-radius:3px;background:#d4a35e;transform:skew(-5deg)}
-.palette-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.palette-bar select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px}
 #welcome{width:min(900px,94vw);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .welcome-inner{display:grid;grid-template-columns:1.25fr .85fr;align-items:center;gap:24px;padding:clamp(24px,5vw,64px);background-image:linear-gradient(var(--glow) 1px,transparent 1px),linear-gradient(90deg,var(--glow) 1px,transparent 1px);background-size:24px 24px}
 #welcome h2{margin:24px 0;font-size:clamp(3rem,6.4vw,6rem)}#welcome .actions{align-items:center;font-size:.86rem}#welcome button{cursor:pointer}
@@ -123,6 +120,26 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 #document-folder form{text-align:right}#document-folder button{cursor:pointer}
 @media(max-width:800px){.workshop-hero{grid-template-columns:1fr}.bench-panel{width:100%}.prop{width:60px}.notebook{width:52px}}
 @media(max-width:560px){.welcome-inner{grid-template-columns:1fr}.dial{width:105px;grid-row:1}.welcome-copy .kicker{font-size:.68rem}#welcome h2{margin:14px 0}.workshop-hero{padding:40px 0}.bench-item{font-size:.76rem}}
+
+.pegboard{display:flex;justify-content:space-evenly;align-items:start;padding:16px 8px 12px;border:1px solid #79604c;border-radius:6px 6px 0 0;background:radial-gradient(circle at center,#2c221c 1.5px,#725745 2px,transparent 2.5px) 0 0/13px 13px,#594332}
+.pegboard+.workbench{border-radius:0 0 6px 6px}
+.peg-tool{position:relative;display:grid;justify-items:center;gap:3px;background:none;border:0;color:#f8ead7;cursor:pointer;padding:3px 8px 0;font:600 .8rem system-ui}
+.peg-tool:before{content:"";position:absolute;top:0;left:50%;width:7px;height:7px;border-radius:50%;background:#cabba8;box-shadow:1px 2px 2px #211913}
+.peg-tool svg{width:39px;height:68px;transform-origin:50% 5%;filter:drop-shadow(3px 4px 2px #2d201a);transition:transform .2s}
+.peg-tool:hover svg,.peg-tool:focus-visible svg{transform:rotate(7deg)}
+.peg-tool span{padding:2px 8px;border-radius:3px;background:#302823}
+#project-book{width:min(830px,94vw);max-height:88vh;padding:8px;border:2px solid #99674b;border-radius:8px 13px 13px 8px;background:#593a30;color:#362a22;box-shadow:0 18px 60px #0007}
+.book-spread{position:relative;display:grid;grid-template-columns:minmax(170px,.75fr) minmax(0,1.6fr);overflow:hidden;border-radius:3px 8px 8px 3px;background:#eadcc7;box-shadow:0 3px #c5b298,0 5px #e7d4b7}
+.book-index,.book-page{padding:clamp(16px,3vw,32px)}
+.book-index{background:linear-gradient(90deg,#ebddc7 88%,#c9b59b);border-right:1px solid #b09b81}
+#project-book h2,#project-book h3{font:500 clamp(1.4rem,3vw,2rem)/1.15 Georgia,serif;margin:0 0 12px;color:#39291e}
+#project-book p,#project-book dd{color:#584738}.book-page{background:linear-gradient(90deg,#ddcab0,#f4e9d7 6%);min-height:280px}
+#book-entries{display:grid;gap:4px}#book-entries button{cursor:pointer;text-align:left;padding:7px;border:0;border-left:3px solid transparent;background:transparent;color:#49362a;font:inherit;font-size:.89rem}
+#book-entries button[aria-pressed=true]{border-color:#8a4930;background:#dfc9ac;font-weight:700}
+.book-body dt{font-weight:700}.book-body dd{margin:2px 0 10px}.book-body a{color:#783d27}.book-close{margin:12px 2px 2px;text-align:right}
+#project-book :focus-visible{outline:3px solid #9b623a;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){#project-book[open] .book-spread:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#8a553d,#55372d);border-left:9px solid #462d26;transform-origin:left;animation:open-book .54s ease-out forwards}@keyframes open-book{from{transform:perspective(1000px) rotateY(0)}to{transform:perspective(1000px) rotateY(-92deg);visibility:hidden}}}
+@media(max-width:600px){.book-spread{display:block}.book-index{border-right:0;border-bottom:1px solid #b09b81}.book-page{min-height:0}#book-entries{grid-template-columns:1fr 1fr}.book-index,.book-page{padding:14px}}
 </style>
 </head>
 <body>
@@ -145,12 +162,12 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
       </div>
       <div class="bench-panel">
         <h2>On the workbench</h2>
+        <div class="pegboard" role="group" aria-label="Browse projects by tool"><button type="button" class="peg-tool" data-tool="Java" aria-label="View projects using Java" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d9c8a8" d="M27 3a13 13 0 0 0-15 17L6 53a5 5 0 0 0 10 2l6-33A13 13 0 0 0 32 7l-8 8-6-4z"/><circle cx="11" cy="54" r="2" fill="#483529"/></svg><span>Java</span></button><button type="button" class="peg-tool" data-tool="Swing" aria-label="View projects using Swing" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#c7b9a3" d="m20 2 3 2-4 23-4-1z"/><path fill="#c48250" d="m13 23 9 2-1 7-2 2-4 23q-1 6-7 4t-4-6l6-22 2-2z"/><path stroke="#805034" stroke-width="2" d="m14 36-5 19"/></svg><span>Swing</span></button><button type="button" class="peg-tool" data-tool="HTML" aria-label="View projects using HTML" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d6ad73" d="m16 2 13 3-12 55-13-3z"/><path stroke="#65492f" stroke-width="2" d="m16 10 7 1m-9 7 4 1m-5 6 7 2m-9 6 4 1m-5 6 7 2m-9 6 4 1"/></svg><span>HTML</span></button></div>
         <div class="workbench">
           <button type="button" id="bench-warehouse" class="bench-item" aria-haspopup="dialog" aria-controls="warehouse-demo"><span class="prop crate" aria-hidden="true"><i></i></span><span>Try Warehouse</span></button>
-          <a href="#projects" class="bench-item"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></a>
+          <button id="bench-notebook" type="button" class="bench-item" aria-haspopup="dialog" aria-controls="project-book"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></button>
           <button type="button" class="bench-item" id="bench-folder" aria-haspopup="dialog" aria-controls="document-folder"><span class="prop folder" aria-hidden="true"><i></i></span><span>Résumé &amp; letter</span></button>
         </div>
-        <div class="palette-bar"><label for="workshop-palette">Workshop palette</label><select id="workshop-palette"><option value="parchment">Parchment &amp; clay</option><option value="rose">Rosewood &amp; linen</option><option value="walnut">Walnut after dark</option></select></div>
       </div>
     </div>
     <section id="about">
@@ -216,7 +233,7 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
               <dt>Key takeaway</dt><dd>A validation result is easier to diagnose when the program identifies the failed business rule.</dd>
             </dl>
           </details>
-          <div class="tagline"><span class="tag">Validation</span><span class="tag">Conditionals</span></div><a class="cardlink" href="https://github.com/shinyhero87/ColorFactory" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Validation</span><span class="tag">Conditionals</span></div><a class="cardlink" href="https://github.com/shinyhero87/ColorFactory" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </article>
         <article class="card"><h3>Potion Calculator</h3><p>Calculates ingredient-package quantities and total purchase costs for requested amounts of health and mana potions, using unit conversions and rounding.</p>
           <details class="project-notes">
@@ -279,6 +296,13 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
     <h2 id="welcome-title">From the<br>machine shop<br><em>to software.</em></h2>
     <div class="actions"><button class="btn primary" id="enter-workshop" autofocus>Enter the workshop →</button><a href="#projects" id="welcome-projects">Skip to projects</a></div>
   </div><div class="dial" aria-hidden="true"><div class="dial-face"><span>0</span><b>BL</b><i></i></div></div></div>
+</dialog>
+<dialog id="project-book" aria-labelledby="book-heading">
+  <div class="book-spread">
+    <div class="book-index"><h2 id="book-heading">Project notebook</h2><p id="book-count"></p><div id="book-entries" role="group" aria-label="Choose a project"></div></div>
+    <article class="book-page" aria-live="polite"><h3></h3><div class="book-body"></div></article>
+  </div>
+  <form method="dialog" class="book-close"><button class="btn" autofocus>Close notebook</button></form>
 </dialog>
 <dialog id="document-folder" aria-labelledby="folder-title"><form method="dialog"><button class="btn">Close</button></form><h2 id="folder-title">Document folder</h2><div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">View résumé</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">View cover letter</a></div></dialog>
 <dialog id="warehouse-demo" aria-labelledby="warehouse-heading">
@@ -397,24 +421,9 @@ documentDialog.addEventListener('click', event => {
   render('');
 }
 
-const palette = document.getElementById('workshop-palette');
 const welcome = document.getElementById('welcome');
-function setPalette(value) {
-  palette.value = value;
-  document.documentElement.dataset.palette = value;
-  document.querySelector('meta[name="theme-color"]').content =
-    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-}
 let visited = false;
-try {
-  const saved = localStorage.getItem('workshop-palette');
-  if (Array.from(palette.options).some(option => option.value === saved)) setPalette(saved);
-  visited = sessionStorage.getItem('workshop-entered') === 'yes';
-} catch {}
-palette.addEventListener('change', () => {
-  setPalette(palette.value);
-  try { localStorage.setItem('workshop-palette', palette.value); } catch {}
-});
+try { visited = sessionStorage.getItem('workshop-entered') === 'yes'; } catch {}
 if (!location.hash && !visited && welcome.showModal) welcome.showModal();
 welcome.addEventListener('close', () => {
   try { sessionStorage.setItem('workshop-entered', 'yes'); } catch {}
@@ -427,5 +436,45 @@ document.getElementById('welcome-projects').addEventListener('click', () => welc
 document.getElementById('bench-warehouse').addEventListener('click', () => document.getElementById('warehouse-demo').showModal());
 const folder = document.getElementById('document-folder');
 document.getElementById('bench-folder').addEventListener('click', () => folder.showModal());
+
+const projectBook = document.getElementById('project-book');
+const entries = projectBook.querySelector('#book-entries');
+const portfolioProjects = [...document.querySelectorAll('#projects article')];
+function readProject(card, selection) {
+  for (const button of entries.children) button.setAttribute('aria-pressed', String(button === selection));
+  projectBook.querySelector('h3').textContent = card.querySelector('h3').textContent;
+  const body = projectBook.querySelector('.book-body');
+  body.replaceChildren();
+  for (const item of card.querySelectorAll(':scope > p:not(.status), .project-notes dl, a.cardlink, :scope > .status')) {
+    body.append(item.cloneNode(true));
+  }
+  if (card.querySelector('#warehouse-launch')) {
+    const launch = document.createElement('button');
+    launch.className = 'btn primary';
+    launch.textContent = 'Try Warehouse';
+    launch.onclick = () => document.getElementById('warehouse-demo').showModal();
+    const row = document.createElement('p');
+    row.append(launch);
+    body.append(row);
+  }
+}
+function openProjectBook(tool) {
+  const cards = portfolioProjects.filter(card => !tool || [...card.querySelectorAll('.tag')].some(tag => tag.textContent === tool));
+  entries.replaceChildren();
+  projectBook.querySelector('#book-count').textContent = (tool ? tool + ' · ' : '') + cards.length + (cards.length === 1 ? ' project' : ' projects');
+  for (const card of cards) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('h3').textContent;
+    button.onclick = () => readProject(card, button);
+    entries.append(button);
+  }
+  readProject(cards[0], entries.firstElementChild);
+  projectBook.showModal();
+}
+document.getElementById('bench-notebook').addEventListener('click', () => openProjectBook());
+for (const tool of document.querySelectorAll('.peg-tool')) {
+  tool.addEventListener('click', () => openProjectBook(tool.dataset.tool));
+}
 </script></body>
 </html>
