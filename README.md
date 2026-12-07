@@ -58,3 +58,10 @@ Trained 30+ Marines in handling procedures and accountability; coordinated inven
 ## Site maintenance
 
 Static HTML, CSS, and JavaScript hosted with GitHub Pages. Update project descriptions and coursework each quarter. Replace the PDFs at the same paths to keep existing links working.
+
+## Portfolio design history
+
+- **Version 4 — Oak & Paper:** A minimalist iteration inspired by Japandi, bringing together Japanese simplicity and Danish warmth. Noto Serif headings, a paper-cream background, pale oak, moss accents, and more open layouts keep the focus on the work. Interactive projects remain part of the workshop.
+- **[Version 3 — Blake’s Workshop](https://shinyhero87.github.io/workshop-v3.html):** The saved dark workshop, accessible through Time Travel.
+
+The current design is in `index.html` with its theme in `assets/oak-paper.css`. Earlier versions retain their own styles.

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blake LaCroix's computer science portfolio: Java applications, web development, and systems engineering interests.">
+  <meta name="theme-color" content="#251e1b">
+  <title>Blake’s Workshop · Version 3 Archive</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#17263a;--text:#ecf3fc;--muted:#a9bad0;--blue:#73b8ff;--line:#2c4058;--mint:#6be1bc}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--blue)}a:hover{color:#b1dcff}a:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:3px}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{border-bottom:1px solid var(--line);background:#0b1220ee;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+    .navwrap{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:74px;flex-wrap:wrap;padding:12px 0}
+    .brand{text-decoration:none;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:var(--text)}.brand span{color:var(--mint)}
+    nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}
+    .hero{padding:110px 0 90px;max-width:860px}.kicker{font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--mint);font-size:.78rem}
+    h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.1;letter-spacing:-.05em;margin:17px 0 24px}h1 span{color:var(--blue)}
+    .lead{font-size:clamp(1.06rem,2.5vw,1.3rem);color:var(--muted);max-width:730px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;font-weight:700;border-radius:8px;text-decoration:none;border:1px solid var(--line);color:var(--text)}.btn.primary{background:var(--blue);color:#071525;border-color:var(--blue)}.btn:hover{transform:translateY(-1px)}
+    section{padding:38px 0 62px;scroll-margin-top:100px}h2{font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.03em;margin:0 0 10px}.intro{color:var(--muted);max-width:720px;margin:0 0 26px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+    .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .card.featured{background:linear-gradient(145deg,#18314b,#131e30)}.card h3{font-size:1.24rem;line-height:1.3;margin:0}.card p{color:var(--muted);margin:0;flex:1}
+    .tagline{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid #34506b;border-radius:999px;padding:3px 9px;font-size:.73rem;color:#c7ddf2;background:#172b42}
+    .cardlink{margin-top:6px;font-weight:700;text-decoration:none}.status{font-size:.83rem;color:var(--muted);margin-top:7px}
+    .about{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.about .card p{margin-bottom:6px}
+    .skills{display:flex;flex-wrap:wrap;gap:9px}.skill{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;font-size:.88rem}
+    .note{margin-top:20px;color:var(--muted);font-size:.92rem}.footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+    @media(max-width:700px){.hero{padding:70px 0 50px}.about{grid-template-columns:1fr}.navwrap{align-items:flex-start}nav{gap:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+  
+/* Portfolio v2 — original design, inspired by personal portfolio references. */
+:root{--bg:#0b1120;--panel:#111c2c;--text:#e9f1fc;--muted:#a6b5cc;--blue:#8abaff;--mint:#73ebce;--line:#26354b}
+body{background:var(--bg);isolation:isolate}::selection{background:#73ebce;color:#0b1120}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(650px circle at var(--mouse-x,65vw) var(--mouse-y,22vh),rgba(66,120,195,.19),transparent 75%)}
+.container{width:min(1180px,calc(100% - 64px))}.topbar{background:#0b1120d9;border-color:#ffffff0c}.brand{letter-spacing:-.04em;font-size:1.15rem}.brand:before{content:"BL / ";color:var(--mint);font:600 .85rem monospace}.brand span{color:var(--text)}
+nav a{font-size:.8rem;letter-spacing:.08em}nav a:hover,nav a[aria-current="location"]{color:var(--mint)}
+.hero{max-width:none;min-height:680px;display:grid;grid-template-columns:1.35fr 1fr;gap:60px;align-items:center;padding:100px 0}.hero-copy{min-width:0}.kicker{font:600 .72rem/1.7 monospace;letter-spacing:.16em;color:var(--mint)}
+h1{font-size:clamp(3.2rem,6.5vw,5.8rem);line-height:1.03;letter-spacing:-.065em;margin:22px 0}h1 span{color:#8c9eb9}.lead{font-size:1.04rem;line-height:1.85;max-width:600px}.btn{font-size:.85rem;border-radius:4px;padding:13px 20px}.btn.primary{background:var(--mint);border-color:var(--mint)}.btn:hover{box-shadow:0 8px 28px #0003}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(#73ebce08 1px,transparent 1px),linear-gradient(90deg,#73ebce08 1px,transparent 1px);background-size:30px 30px;border:1px solid #73ebce15;border-radius:50%;color:var(--mint)}
+.orbit{position:absolute;inset:12%;border:1px solid #73ebce30;border-radius:50%;transform:rotate(-30deg)}.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;background:var(--mint);border-radius:50%;top:14%;left:14%;box-shadow:0 0 22px #73ebce}.orbit:after{top:85%;left:82%;background:var(--blue)}.orbit.second{inset:25%;border-style:dashed;transform:rotate(35deg)}
+.monogram{font-size:clamp(3rem,7vw,6rem);font-weight:800;letter-spacing:-.08em;line-height:1}.monogram small{display:block;font: .62rem/3 monospace;letter-spacing:.18em;color:var(--muted);text-align:center}.art-label{position:absolute;font:.65rem monospace;letter-spacing:.12em;padding:8px 12px;border:1px solid var(--line);background:#0c1626;box-shadow:0 12px 35px #0003}.art-label.one{top:16%;left:-10px}.art-label.two{bottom:15%;right:-12px}
+section{padding:60px 0 70px}h2{font-size:2rem;letter-spacing:-.04em}section>h2:before{content:attr(data-number);color:var(--mint);font:.78rem monospace;margin-right:16px;vertical-align:middle}section>h2{display:flex;align-items:center;gap:10px}section>h2:after{content:"";height:1px;background:var(--line);flex:1;max-width:180px;margin-left:18px}.intro{font-size:.95rem;margin-bottom:32px}
+.card{border-radius:6px;background:#111c2c70;border-color:#26354b80;padding:26px;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}.card:hover{background:#17273d;border-color:#73ebce55;transform:translateY(-4px);box-shadow:0 14px 40px #0002}.card p{font-size:.94rem;line-height:1.8}.card h3{font-size:1.17rem}.card.featured{background:linear-gradient(150deg,#182b40,#101c2c)}.tag{border:0;color:var(--mint);background:#73ebce0b;font: .7rem/1.8 monospace;padding:4px 9px}.cardlink{font-size:.84rem;color:var(--mint)}.cardlink:hover{text-decoration:underline}.status{font:.72rem/1.7 monospace;color:#a6b5cc}.card.featured:before{content:"{ }";font:2.5rem monospace;color:#73ebce65;display:block;padding:16px 0 28px;border-bottom:1px solid #ffffff0b;margin-bottom:12px}.card.featured:nth-child(2):before{content:"[ → ]"}.card.featured:nth-child(3):before{content:"</>"}.grid{gap:20px}.about .card{background:transparent;border:0;padding:22px 0}.about{gap:70px}.skill{border-radius:3px;background:#142235;font:.8rem/1.6 monospace;padding:10px 14px}
+.timeline{padding:0;margin:32px 0 0;list-style:none;border-left:1px solid #73ebce40}.timeline li{position:relative;margin:0 0 28px 25px;padding:2px 20px 16px}.timeline li:before{content:"";position:absolute;left:-30px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #0b1120}.timeline small{color:var(--mint);font:.72rem monospace;letter-spacing:.08em}.timeline h3{margin:8px 0;font-size:1.12rem}.timeline p{margin:0;color:var(--muted);max-width:750px;font-size:.95rem}
+.footer{padding:32px 110px 40px 0;font-size:.78rem}.version-label{color:var(--mint);font-family:monospace}.skip{position:fixed;top:-80px;left:20px;z-index:20;padding:12px;background:var(--mint);color:#071525}.skip:focus{top:10px}
+.time-button{position:fixed;right:25px;bottom:22px;z-index:5;border:0;background:transparent;color:#bdcde2;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px;font:.67rem monospace;letter-spacing:.08em}.time-button:hover .time-box{transform:rotate(-8deg) translateY(-4px);filter:drop-shadow(0 0 12px #488cf7)}
+.time-box{display:block;position:relative;width:37px;height:57px;background:#22518a;border:2px solid #537caa;box-shadow:inset 0 0 0 3px #163661;transition:transform .3s,filter .3s}.time-box:before{content:"";position:absolute;top:-9px;left:12px;width:9px;height:8px;background:#b6edff;border-radius:3px 3px 0 0;box-shadow:0 0 12px #76cfff}.time-box:after{content:"";position:absolute;inset:11px 5px 5px;background:linear-gradient(90deg,transparent 44%,#163661 44%,#163661 56%,transparent 56%),linear-gradient(#c1e1ef 0 28%,#163661 28% 37%,#2d6097 37% 65%,#163661 65% 73%,#2d6097 73%)}
+dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;background:#101d30;color:var(--text);border:1px solid #679dfb70;border-radius:16px;padding:40px;box-shadow:0 0 100px #357cbd40}dialog::backdrop{background:#040a15d9;backdrop-filter:blur(9px)}dialog h2{margin:15px 0 12px}dialog p{color:var(--muted)}.close-dialog{position:absolute;right:16px;top:12px;background:transparent;border:0;color:var(--text);font-size:1.8rem;cursor:pointer;padding:8px}.version-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:26px 0}.version-card{display:block;padding:23px;background:linear-gradient(145deg,#1b3652,#122239);border:1px solid #345675;border-radius:8px;text-decoration:none;color:var(--text)}.version-card:hover{border-color:var(--mint)}.version-card strong{display:block;margin:8px 0;font-size:1.2rem}.version-card small{color:var(--muted)}.version-number{color:var(--mint);font:.75rem monospace}.version-current{border-color:#73ebce66}.version-preview{height:70px;margin-bottom:18px;background:linear-gradient(90deg,#7baceb 32%,transparent 32%) 10px 15px/70% 5px no-repeat,linear-gradient(90deg,#36516f 85%,transparent 85%) 10px 30px/90% 4px no-repeat,linear-gradient(90deg,#263e5b 30%,transparent 30%,transparent 35%,#263e5b 35%,#263e5b 65%,transparent 65%,transparent 70%,#263e5b 70%) 10px 45px/85% 16px no-repeat,#0b1220;border:1px solid #426185;border-radius:4px}.spotlight-toggle{border:1px solid var(--line);color:var(--muted);background:#101d30;padding:9px 12px;border-radius:4px;font:.72rem monospace;cursor:pointer}.no-spotlight:before{display:none}
+@media(max-width:800px){.container{width:calc(100% - 40px)}.hero{grid-template-columns:1fr;min-height:0;padding:70px 0 45px;gap:30px}.hero-art{display:none}h1{font-size:clamp(3rem,12vw,5rem)}.about{grid-template-columns:1fr;gap:10px}.navwrap{gap:10px}nav{gap:14px}nav a{font-size:.7rem}section{padding:38px 0}.time-button>span:first-child{display:none}.time-button{right:12px;bottom:12px}.footer{padding-right:70px}dialog{padding:30px 22px}.version-grid{grid-template-columns:1fr 1fr;gap:10px}.version-card{padding:15px}.version-card strong{font-size:1rem}}
+@media(pointer:coarse){body:before{display:none}.spotlight-toggle{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}body:before{display:none}.card:hover{transform:none}}
+@media(max-width:800px){.topbar{position:static}section{scroll-margin-top:20px}} a{overflow-wrap:anywhere}
+.hero-portrait{position:relative;z-index:1;width:44%;margin:0;transform:translateY(-6%)}.hero-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 18%;border-radius:50%;border:2px solid #73ebce99;box-shadow:0 0 30px #73ebce18}.hero-portrait figcaption{position:absolute;z-index:2;background:var(--bg);padding:4px 8px;border-radius:3px;top:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;font:.62rem/1.5 monospace;letter-spacing:.18em;color:var(--muted)}
+@media(max-width:800px){.hero-art{display:grid;width:min(100%,360px);margin:12px auto 20px}}
+.project-notes{margin:14px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-notes summary{padding:10px 0;color:var(--mint);cursor:pointer;font-size:.88rem;font-weight:700}
+.project-notes summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:3px}
+.project-notes dl{margin:0 0 14px;font-size:.88rem}
+.project-notes dt{margin-top:10px;font-weight:700}
+.project-notes dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+#document-dialog{box-sizing:border-box;width:min(960px,96vw);max-width:96vw;height:90vh;height:90dvh;max-height:94vh;padding:0;border-radius:10px}
+#document-dialog[open]{display:flex;flex-direction:column}#document-dialog header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+#document-dialog h2{margin:0 auto 0 0;font-size:1.15rem}#document-dialog button{cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+#document-dialog iframe{flex:1;width:100%;min-height:0;border:0;background:white}
+
+#warehouse-demo{box-sizing:border-box;width:min(620px,94vw);padding:clamp(18px,4vw,32px)}
+#warehouse-demo header,.warehouse-fields,.warehouse-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#warehouse-demo header{justify-content:space-between}
+#warehouse-demo h2{margin:0;font-size:1.5rem}
+#warehouse-demo label{display:grid;gap:5px;flex:1 1 130px;font-size:.88rem}
+#warehouse-demo input{box-sizing:border-box;width:100%;padding:9px;background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
+#warehouse-demo button,#warehouse-launch{cursor:pointer;font-family:inherit}
+#warehouse-demo .btn{padding:8px 14px}
+#warehouse-demo details{margin:16px 0}#warehouse-demo summary{cursor:pointer}
+.warehouse-fields,.warehouse-actions{margin:12px 0}
+#warehouse-demo table{width:100%;border-collapse:collapse}
+#warehouse-demo th,#warehouse-demo td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+#warehouse-result{color:var(--mint);min-height:1.6em}
+
+/* Workshop palette and surfaces */
+:root{color-scheme:dark;--bg:#251e1b;--panel:#302823;--panel2:#42352d;--text:#f0e1ce;--muted:#d3bda9;--line:#816a58;--mint:#edb68b;--blue:#f3c8a4;--ink-on-accent:#332217;--wood:#825936;--glow:#edb68b12}
+body::before{background:radial-gradient(600px circle at var(--mouse-x,60vw) var(--mouse-y,25vh),var(--glow),transparent 85%)}
+::selection{background:var(--mint);color:var(--ink-on-accent)}
+.topbar,dialog,.version-card,.spotlight-toggle{background:var(--panel);border-color:var(--line);color:var(--text)}
+.brand:before{content:none}.brand,.workshop-hero h1,section h2,.bench-panel h2,#welcome h2{font-family:Georgia,'Times New Roman',serif}
+.brand{font-size:1.4rem}.topbar{border-bottom:1px solid var(--line)}
+.btn,.skill,.tag,#document-dialog button{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.btn.primary,.skip{background:var(--mint);color:var(--ink-on-accent)}a:hover,.cardlink:hover{color:var(--mint)}
+.card,.card.featured,.card:hover,.card.featured:hover{background:var(--panel);border-color:var(--line);box-shadow:none}
+.card.featured:before{display:none}.card.featured{border-top:3px solid var(--mint)}
+.timeline{border-color:var(--line)}.timeline li:before{box-shadow:0 0 0 5px var(--bg)}
+.status,.time-button,.close-dialog{color:var(--muted)}.cardlink,.tag,.version-number{color:var(--mint)}
+dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.workshop-hero{min-height:0;padding:clamp(48px,8vw,100px) 0;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,74px);align-items:center}
+.maker{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.94rem;line-height:1.4}.maker img{object-fit:cover;object-position:center 22%;border-radius:50%}.maker small{font-weight:400;color:var(--muted)}
+.workshop-hero h1,#welcome h2{font-weight:400;letter-spacing:-.065em;line-height:.92}
+.workshop-hero h1{font-size:clamp(3.7rem,7.1vw,6.4rem)}
+.workshop-hero em,#welcome em{font-weight:400;color:var(--mint)}.bench-link{font-weight:700;text-underline-offset:5px}
+.bench-panel{min-width:0;padding:clamp(16px,2.5vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:4px 6px 0 var(--panel2)}
+.bench-panel h2{font-weight:400;font-size:1.7rem;margin:0 0 14px}
+.workbench{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:36px 5px 15px;background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:6px;isolation:isolate}
+.workbench:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:100px;height:26px;border-bottom:5px solid #835634;background:repeating-linear-gradient(2deg,transparent 0 7px,#6c442625 8px 9px),var(--wood);box-shadow:0 5px 7px #583d2520}
+.bench-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:0 1px;border:0;background:transparent;color:var(--text);cursor:pointer;text-decoration:none;text-align:center;font:600 .82rem/1.35 system-ui}
+.bench-item:hover{color:var(--mint)}.prop{position:relative;display:block;width:clamp(48px,6vw,78px);height:70px;filter:drop-shadow(2px 4px 2px #52372535);transition:transform .2s}
+.bench-item:hover .prop,.bench-item:focus-visible .prop{transform:translateY(-5px) rotate(-3deg)}
+.crate{height:55px;margin-top:15px;border:4px solid #8b593b;background:repeating-linear-gradient(0deg,#cd9566 0 13px,#825135 14px 16px);box-shadow:inset 0 0 0 2px #dcaa7d}
+.crate:after{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 43%,#704b33 44%,#d6a77c 46% 55%,#805337 57%,transparent 58%)}
+.notebook{width:clamp(44px,5vw,60px);border-radius:3px 7px 5px 3px;border-left:6px solid #62402f;background:#994f37;box-shadow:inset -2px -5px #dfc5a0;transform:rotate(-7deg)}
+.notebook:before{content:"";position:absolute;inset:14px 9px auto;height:18px;background:repeating-linear-gradient(#efdfc3 0 6px,#b3987a 7px)}
+.folder{height:46px;margin-top:24px;border-radius:3px;background:#ad743e}.folder:before{content:"";position:absolute;top:-7px;left:0;width:44%;height:9px;border-radius:4px 4px 0 0;background:#ad743e}.folder i{position:absolute;inset:4px 5px;background:#fff0d9;transform:rotate(-7deg)}.folder:after{content:"";position:absolute;inset:9px -2px 0;border-radius:3px;background:#d4a35e;transform:skew(-5deg)}
+#welcome{width:min(900px,94vw);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.welcome-inner{display:grid;grid-template-columns:1.25fr .85fr;align-items:center;gap:24px;padding:clamp(24px,5vw,64px);background-image:linear-gradient(var(--glow) 1px,transparent 1px),linear-gradient(90deg,var(--glow) 1px,transparent 1px);background-size:24px 24px}
+#welcome h2{margin:24px 0;font-size:clamp(3rem,6.4vw,6rem)}#welcome .actions{align-items:center;font-size:.86rem}#welcome button{cursor:pointer}
+.dial{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;padding:12px;background:linear-gradient(135deg,#bf9c76,#665043);box-shadow:3px 8px 14px #392a242e}
+.dial-face{position:relative;display:grid;place-items:center;border:6px solid #e1cfb3;border-radius:50%;width:100%;height:100%;background:radial-gradient(circle,#f3e7d3 0 58%,transparent 59%),repeating-conic-gradient(#5d4839 0 1deg,#f0dfc4 1deg 6deg);color:#5d4839;font-family:Georgia,serif}
+.dial-face span{position:absolute;top:16%;font-size:1rem}.dial-face b{position:absolute;bottom:19%;font-style:italic}.dial-face i{position:absolute;bottom:50%;left:49%;height:35%;width:2%;background:#913e2b;transform-origin:bottom;transform:rotate(48deg);border-radius:100% 100% 2px 2px}.dial-face:after{content:"";width:9%;height:9%;background:#70513d;border-radius:50%}
+#document-folder form{text-align:right}#document-folder button{cursor:pointer}
+@media(max-width:800px){.workshop-hero{grid-template-columns:1fr}.bench-panel{width:100%}.prop{width:60px}.notebook{width:52px}}
+@media(max-width:560px){.welcome-inner{grid-template-columns:1fr}.dial{width:105px;grid-row:1}.welcome-copy .kicker{font-size:.68rem}#welcome h2{margin:14px 0}.workshop-hero{padding:40px 0}.bench-item{font-size:.76rem}}
+
+.pegboard{display:flex;justify-content:space-evenly;align-items:start;padding:16px 8px 12px;border:1px solid #79604c;border-radius:6px 6px 0 0;background:radial-gradient(circle at center,#2c221c 1.5px,#725745 2px,transparent 2.5px) 0 0/13px 13px,#594332}
+.pegboard+.workbench{border-radius:0 0 6px 6px}
+.peg-tool{position:relative;display:grid;justify-items:center;gap:3px;background:none;border:0;color:#f8ead7;cursor:pointer;padding:3px 8px 0;font:600 .8rem system-ui}
+.peg-tool:before{content:"";position:absolute;top:0;left:50%;width:7px;height:7px;border-radius:50%;background:#cabba8;box-shadow:1px 2px 2px #211913}
+.peg-tool svg{width:39px;height:68px;transform-origin:50% 5%;filter:drop-shadow(3px 4px 2px #2d201a);transition:transform .2s}
+.peg-tool:hover svg,.peg-tool:focus-visible svg{transform:rotate(7deg)}
+.peg-tool span{padding:2px 8px;border-radius:3px;background:#302823}
+#project-book{width:min(830px,94vw);max-height:88vh;padding:8px;border:2px solid #99674b;border-radius:8px 13px 13px 8px;background:#593a30;color:#362a22;box-shadow:0 18px 60px #0007}
+.book-spread{position:relative;display:grid;grid-template-columns:minmax(170px,.75fr) minmax(0,1.6fr);overflow:hidden;border-radius:3px 8px 8px 3px;background:#eadcc7;box-shadow:0 3px #c5b298,0 5px #e7d4b7}
+.book-index,.book-page{padding:clamp(16px,3vw,32px)}
+.book-index{background:linear-gradient(90deg,#ebddc7 88%,#c9b59b);border-right:1px solid #b09b81}
+#project-book h2,#project-book h3{font:500 clamp(1.4rem,3vw,2rem)/1.15 Georgia,serif;margin:0 0 12px;color:#39291e}
+#project-book p,#project-book dd{color:#584738}.book-page{background:linear-gradient(90deg,#ddcab0,#f4e9d7 6%);min-height:280px}
+#book-entries{display:grid;gap:4px}#book-entries button{cursor:pointer;text-align:left;padding:7px;border:0;border-left:3px solid transparent;background:transparent;color:#49362a;font:inherit;font-size:.89rem}
+#book-entries button[aria-pressed=true]{border-color:#8a4930;background:#dfc9ac;font-weight:700}
+.book-body dt{font-weight:700}.book-body dd{margin:2px 0 10px}.book-body a{color:#783d27}.book-close{margin:12px 2px 2px;text-align:right}
+#project-book :focus-visible{outline:3px solid #9b623a;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){#project-book[open] .book-spread:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#8a553d,#55372d);border-left:9px solid #462d26;transform-origin:left;animation:open-book .54s ease-out forwards}@keyframes open-book{from{transform:perspective(1000px) rotateY(0)}to{transform:perspective(1000px) rotateY(-92deg);visibility:hidden}}}
+@media(max-width:600px){.book-spread{display:block}.book-index{border-right:0;border-bottom:1px solid #b09b81}.book-page{min-height:0}#book-entries{grid-template-columns:1fr 1fr}.book-index,.book-page{padding:14px}}
+
+.maker img{width:clamp(96px,12vw,144px);height:auto;aspect-ratio:1;flex:none;border:3px solid var(--panel2);box-shadow:0 0 0 1px var(--line)}
+.chapter-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px 3px 0}
+.chapter-tabs button{cursor:pointer;padding:8px 12px;border:1px solid #b89170;border-bottom:0;border-radius:6px 6px 0 0;background:#b89977;color:#322318;font:600 .84rem system-ui}
+.chapter-tabs button[aria-pressed=true]{background:#ebddc7;color:#39291e;box-shadow:inset 0 3px #874c34}
+#project-book #chapter-heading{font:600 .78rem system-ui;color:#79442d;margin:0 0 12px}
+@media(max-width:480px){.chapter-tabs button{padding:8px}.maker{gap:14px}}
+
+/* Bound notebook */
+#project-book{padding:10px 12px 11px;border-color:#996647;background:repeating-linear-gradient(37deg,#ffffff04 0 1px,transparent 1px 4px),#52362b;box-shadow:inset 0 0 0 2px #724c37,0 20px 64px #0008}
+.book-spread{overflow:visible;box-shadow:0 2px #bba98b,0 4px #eee0c7,0 5px #a9967d,0 7px #d9c7ac}
+.book-index{border-radius:4px 0 0 4px;padding-right:25px;position:relative}
+.book-index:after{content:"";position:absolute;z-index:1;pointer-events:none;right:-16px;top:15px;bottom:15px;width:32px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2217%22%20r%3D%223%22%20fill%3D%22%2373604c%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2215%22%20r%3D%223%22%20fill%3D%22%2373604c%22%2F%3E%3Cpath%20d%3D%22M6%2017C1%204%2025%203%2026%2015%22%20fill%3D%22none%22%20stroke%3D%22%23493b32%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M6%2015C5%205%2023%205%2025%2012%22%20fill%3D%22none%22%20stroke%3D%22%23cbb69a%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E") center top/32px 32px repeat-y}
+.book-page{padding-left:clamp(24px,4vw,40px);border-radius:0 7px 7px 0;background:linear-gradient(90deg,#8a6b4435,transparent 22px),repeating-linear-gradient(0deg,transparent 0 25px,#99816628 25px 26px),#f4ead7}
+.book-page:before{content:"";float:right;margin:-1px 0 8px 12px;width:12px;height:28px;background:#955137;clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%)}
+#project-book .book-body{line-height:1.65}.book-close{margin-top:16px}
+.notebook{border-left-color:#533527;background:repeating-linear-gradient(40deg,#ffffff08 0 1px,transparent 1px 3px),#944f37;box-shadow:inset 0 0 0 1px #bb825a,inset -3px -5px #e3caa6,1px 2px #795940}
+.notebook i{position:absolute;top:0;right:8px;bottom:3px;width:4px;background:#513d30;box-shadow:1px 0 #c79a70}
+@media(prefers-reduced-motion:no-preference){#project-book[open] .book-spread:after{z-index:2;backface-visibility:hidden;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#573a2c 3%,transparent 3.5% 91%,#51392c 91% 93%,transparent 93%),repeating-linear-gradient(36deg,#ffffff08 0 1px,transparent 1px 4px),#965c40}}
+@media(max-width:600px){.book-index{padding-bottom:21px}.book-index:after{left:12px;right:12px;top:auto;bottom:-14px;width:auto;height:28px;background-repeat:repeat-x}.book-page{padding:24px 14px 14px}}
+@media(pointer:fine){
+ body,body dialog{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%2334251e%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m6%206%2011%207-6%202z%22%20fill%3D%22%23ec9864%22%2F%3E%3C%2Fsvg%3E") 3 2,auto}
+ body :is(a,button,summary,[role="button"]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%23d36e41%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%2337261d%22%2F%3E%3C%2Fsvg%3E") 3 2,pointer}
+}
+
+/* A small resident snake for the workbench. */
+.workbench{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bench-snake .snake-prop{width:clamp(60px,7vw,92px);height:70px;overflow:visible}
+.bench-snake .snake-body{d:path("M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43");animation:bench-slither 3.6s ease-in-out infinite}
+.bench-snake .snake-head{transform-origin:112px 44px;animation:bench-peek 3.6s ease-in-out infinite}
+.bench-snake .snake-tongue{transform-origin:125px 45px;animation:bench-tongue 6s ease-in-out infinite}
+@keyframes bench-slither{0%,100%{d:path("M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43")}50%{d:path("M 8 48 C 22 62 32 32 48 48 C 62 64 72 32 88 47 C 99 55 106 43 113 43")}}
+@keyframes bench-peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes bench-tongue{0%,85%,100%{opacity:0}88%,96%{opacity:1}}
+.bench-snake.is-wiggling .snake-prop{animation:bench-greeting .55s ease-in-out}
+@keyframes bench-greeting{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-9deg)}65%{transform:translateX(6px) rotate(7deg)}}
+@media(max-width:560px){.bench-snake .snake-prop{width:64px}.workbench{column-gap:3px}}
+@media(prefers-reduced-motion:reduce){.bench-snake .snake-body,.bench-snake .snake-head,.bench-snake .snake-tongue,.bench-snake.is-wiggling .snake-prop{animation:none}.bench-snake .snake-tongue{opacity:1}}
+
+</style>
+<link rel="stylesheet" href="projects/snake/browser.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;display=swap">
+<style>
+.brand,.workshop-hero h1,section h2,.bench-panel h2,#welcome h2{font-family:"Noto Serif",Georgia,serif}
+</style>
+</head>
+<body>
+<div style="padding:10px 24px;text-align:center;font-size:.85rem;background:#42352d;color:#f0e1ce">Version 3 archive · <a href="index.html" style="color:#edb68b">Visit Oak &amp; Paper, the current portfolio →</a></div>
+<a class="skip" href="#about">Skip to content</a>
+  <header class="topbar">
+    <div class="container navwrap">
+      <a class="brand" href="#home">Blake <span>LaCroix</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="hero workshop-hero" id="home" tabindex="-1">
+      <div class="hero-copy">
+        <div class="maker"><img src="assets/blake-headshot.png" width="144" height="144" alt="Blake LaCroix"><span>Blake LaCroix<br><small>Software engineering portfolio</small></span></div>
+        <h1>Blake’s<br><em>Workshop.</em></h1>
+        <p class="lead">I’m a journeyman machinist, Marine Corps veteran, and computer science student. This is where I share the software I build.</p>
+        <a class="bench-link" href="#about">Meet Blake <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="bench-panel">
+        <h2>On the workbench</h2>
+        <div class="pegboard" role="group" aria-label="Browse projects by tool"><button type="button" class="peg-tool" data-tool="Java" aria-label="View projects using Java" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d9c8a8" d="M27 3a13 13 0 0 0-15 17L6 53a5 5 0 0 0 10 2l6-33A13 13 0 0 0 32 7l-8 8-6-4z"/><circle cx="11" cy="54" r="2" fill="#483529"/></svg><span>Java</span></button><button type="button" class="peg-tool" data-tool="Swing" aria-label="View projects using Swing" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#c7b9a3" d="m20 2 3 2-4 23-4-1z"/><path fill="#c48250" d="m13 23 9 2-1 7-2 2-4 23q-1 6-7 4t-4-6l6-22 2-2z"/><path stroke="#805034" stroke-width="2" d="m14 36-5 19"/></svg><span>Swing</span></button><button type="button" class="peg-tool" data-tool="HTML" aria-label="View projects using HTML" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d6ad73" d="m16 2 13 3-12 55-13-3z"/><path stroke="#65492f" stroke-width="2" d="m16 10 7 1m-9 7 4 1m-5 6 7 2m-9 6 4 1m-5 6 7 2m-9 6 4 1"/></svg><span>HTML</span></button></div>
+        <div class="workbench">
+          <button type="button" id="bench-warehouse" class="bench-item" aria-haspopup="dialog" aria-controls="warehouse-demo"><span class="prop crate" aria-hidden="true"><i></i></span><span>Try Warehouse</span></button>
+          <button type="button" id="bench-snake" class="bench-item bench-snake" data-play-snake aria-label="Play Snake" aria-haspopup="dialog" aria-controls="snake-demo">
+            <svg class="prop snake-prop" viewBox="0 0 144 80" aria-hidden="true" focusable="false">
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#45684a" stroke-width="16" stroke-linecap="round"/>
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#8abe73" stroke-width="11" stroke-linecap="round"/>
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#cee5a3" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+              <g class="snake-head">
+                <path class="snake-tongue" d="M125 45h10m-1 0 4-3m-4 3 4 3" fill="none" stroke="#d8897b" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="114" cy="43" rx="14" ry="11" fill="#8abe73" stroke="#45684a" stroke-width="2.5"/>
+                <path d="M106 48q9 7 17-1" fill="none" stroke="#cee5a3" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="119" cy="39" r="3.2" fill="#263c2b"/><circle cx="120" cy="38" r="1" fill="#fff7dd"/>
+              </g>
+            </svg><span>Play Snake</span>
+          </button>
+          <button id="bench-notebook" type="button" class="bench-item" aria-haspopup="dialog" aria-controls="project-book"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></button>
+          <button type="button" class="bench-item" id="bench-folder" aria-haspopup="dialog" aria-controls="document-folder"><span class="prop folder" aria-hidden="true"><i></i></span><span>Résumé &amp; letter</span></button>
+        </div>
+      </div>
+    </div>
+    <section id="about">
+      <h2 data-number="01">A different path to code.</h2>
+      <div class="about">
+        <article class="card"><h3>From precision manufacturing to computer science</h3><p>I'm pursuing a Bachelor of Arts in Computer Science at the University of Washington Tacoma. My background includes service in the United States Marine Corps and more than a decade of precision machining, where troubleshooting, careful design, and disciplined execution were part of everyday work.</p><p>I'm building on that foundation with programming coursework and independent projects, and I look forward to opportunities to contribute on software teams.</p></article>
+        <article class="card"><h3>Current focus</h3><p>Java and object-oriented design, algorithms and logic, developer tools, and the fundamentals of scalable systems.</p><div class="tagline"><span class="tag">Java</span><span class="tag">Git &amp; GitHub</span><span class="tag">HTML/CSS</span><span class="tag">Systems</span></div></article>
+      </div>
+    </section>
+    <section id="journey"><h2 data-number="02">Experience &amp; education.</h2><p class="intro">A foundation in service and precision. A future in software.</p><ol class="timeline"><li><small>FOUNDATION</small><h3>United States Marine Corps</h3><p>Battery Ammunition Chief, March 2011–May 2015. Trained 30+ Marines in ammunition handling and accountability; coordinated inventory movement and audits. Supported generator operations, load monitoring, and preventive upkeep.</p></li><li><small>HANDS-ON ENGINEERING</small><h3>Journeyman machinist</h3><p>12+ years in precision manufacturing. Interpret technical drawings, troubleshoot equipment and production processes, and maintain quality standards using CAD/CAM, measurement, and technical documentation.</p></li><li><small>COMPUTER SCIENCE</small><h3>Tacoma Community College → UW Tacoma</h3><p>B.A. in Computer Science, University of Washington Tacoma, expected 2028 (GPA 3.49). A.A., Computer Science DTA/MRP, Honors, Tacoma Community College, June 2026 (GPA 3.58). A.T.A., Industrial Trade Technician/Apprentice, Olympic College, June 2021.</p></li></ol></section>
+    <section id="skills"><h2 data-number="03">Tools &amp; interests.</h2><p class="intro">A combination of current coursework, development tools, and prior technical experience.</p><div class="skills"><span class="skill">Java</span><span class="skill">JavaScript</span><span class="skill">SQL</span><span class="skill">PHP</span><span class="skill">Object-oriented programming</span><span class="skill">Java Swing</span><span class="skill">HTML &amp; CSS</span><span class="skill">Git &amp; GitHub</span><span class="skill">Visual Studio Code</span><span class="skill">Discrete mathematics</span><span class="skill">UML &amp; class design</span><span class="skill">CAD/CAM</span><span class="skill">Precision machining</span><span class="skill">Technical troubleshooting</span></div><p class="note"><strong>Current coursework:</strong> Object-Oriented Programming and Discrete Structures. <strong>Planned:</strong> Data Structures (Winter 2027) and Algorithms (Spring 2027). Prior coursework includes Java Programming I and II, Statistics, Calculus I–III, Technical Writing, SQL, and Web Scripting.</p></section><section id="projects">
+      <h2 data-number="04">Selected work.</h2>
+      <p class="intro">Explore coursework in Java, desktop game development, and web development. Each project includes technical notes on its design, testing strategy, and lessons learned.</p>
+      <div class="grid">
+        <article class="card featured"><div class="kicker">Game development</div><h3>Snake Game</h3><p>A desktop Snake game built with a teammate using Java Swing. Includes a start menu, easy and hard modes, keyboard input, score tracking, collision detection, and increasing speed in hard mode.</p>
+          <p><strong>My contribution.</strong> I built the graphical interface and collaborated with my teammate across the game. I helped draw the snake and worked on the data structure that tracked its length. Working on both the interface and the game logic meant coordinating how the display reflected the game state.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Keep keyboard input, movement, and collision detection in sync as the snake speeds up.</dd>
+              <dt>Design decisions</dt><dd>Use Java Swing for the desktop interface and keyboard events. Track the snake’s segment coordinates in linked lists, queue direction changes for each timer tick, and adjust the pace according to the selected difficulty.</dd>
+              <dt>Testing strategy</dt><dd>Play both modes and check direction changes, food pickup, score increments, wall and body collisions, and the speed increase in hard mode.</dd>
+              <dt>Key takeaway</dt><dd>Small changes to when input is read, movement is applied, or collisions are checked can change the outcome of a game update.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Event handling</span><span class="tag">Linked lists</span></div><div class="snake-launch"><button type="button" class="btn primary" data-play-snake aria-haspopup="dialog" aria-controls="snake-demo">Play Snake</button></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View completed game &amp; run instructions ↗</a><a class="cardlink" href="https://github.com/DevHelix/CS143-Group-Project" target="_blank" rel="noopener noreferrer">Early team repository ↗</a>
+          <p class="status">Play the browser adaptation here · Original Java source available</p>
+        </article>
+        <article class="card featured"><div class="kicker">Object-oriented programming</div><h3>Warehouse Inventory System</h3><p>Models receiving and shipping pallets using item codes, arrays, and per-item storage limits. Includes a separate assignment test program.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Enforce both total warehouse capacity and per-item limits while handling requests that can only be partially fulfilled.</dd>
+              <dt>Design decisions</dt><dd>Keep item codes and quantities in parallel arrays and track the total number of stored pallets. Receiving returns the number of pallets left on the truck. Shipping returns the number actually shipped.</dd>
+              <dt>Testing strategy</dt><dd>The assignment tester checks a scripted scenario and 50 seeded transaction sequences. Separate checks confirmed partial receipts, total capacity, and shipments up to available stock.</dd>
+              <dt>Key takeaway</dt><dd>A slot-reuse check found that receiving can place an existing item in an earlier empty slot. Checking for an existing item before reusing a slot would keep the count together and protect the per-item limit.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Arrays</span><span class="tag">Class design</span></div><div class="warehouse-actions"><button id="warehouse-launch" class="btn primary" aria-haspopup="dialog" aria-controls="warehouse-demo">Try Warehouse</button></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/blob/main/projects/warehouse/Warehouse.java" target="_blank" rel="noopener noreferrer">View Warehouse.java on GitHub ↗</a>
+        </article>
+        <article class="card featured"><div class="kicker">Web development</div><h3>HTML Coursework — CIS 255</h3><p>A repository of web-development assignments and coursework, organized by unit and including a final-project folder.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Keep the structure and navigation understandable as the repository grows across coursework units.</dd>
+              <dt>Design decisions</dt><dd>Group assignments by unit and give the final project its own folder. Use headings and links to organize page content and connect related pages.</dd>
+              <dt>Testing strategy</dt><dd>Open assignment and final-project pages in a browser, follow relative links, and check heading order and readability at narrow widths.</dd>
+              <dt>Key takeaway</dt><dd>Clear page structure and consistent file paths make multi-page coursework easier to navigate and maintain.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">HTML</span><span class="tag">Web development</span></div><a class="cardlink" href="https://github.com/shinyhero87/HTML" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+      </div>
+      <h2 style="margin-top:46px">More Java projects</h2>
+      <div class="grid">
+        <article class="card"><h3>Color Factory</h3><p>Checks production orders against multiple business rules, including quantity limits, color requirements, and available primary-color inputs.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>An order can meet the overall quantity limit and still fail the color mix or available-input rules.</dd>
+              <dt>Design decisions</dt><dd>Have one Java method evaluate nonnegative quantities, the 100-item cap, the number of distinct colors, and the primary colors needed to produce the requested secondary colors.</dd>
+              <dt>Testing strategy</dt><dd>The main method demonstrates 11 rejected orders and three accepted orders. The examples exercise multiple ways for an order to pass or fail.</dd>
+              <dt>Key takeaway</dt><dd>A validation result is easier to diagnose when the program identifies the failed business rule.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Validation</span><span class="tag">Conditionals</span></div><a class="cardlink" href="https://github.com/shinyhero87/ColorFactory" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+        <article class="card"><h3>Potion Calculator</h3><p>Calculates ingredient-package quantities and total purchase costs for requested amounts of health and mana potions, using unit conversions and rounding.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Convert ingredient requirements into whole purchasable packages without underestimating quantities.</dd>
+              <dt>Design decisions</dt><dd>Use static methods to calculate ingredient packages, round up partial packages, and combine package costs in a total-cost method.</dd>
+              <dt>Testing strategy</dt><dd>The course tester passed the ingredient-method checks. The repository also provides a JShell example for the total-cost calculation.</dd>
+              <dt>Key takeaway</dt><dd>Units and rounding belong in the calculation design because they determine both how much to buy and what it costs.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Methods</span><span class="tag">Arithmetic</span></div><a class="cardlink" href="https://github.com/shinyhero87/PotionCalculator" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+        <article class="card"><h3>Farmer River-Crossing Puzzle</h3><p>Models object and boat positions, simulated moves, and rules that detect invalid river crossings.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Detect unsafe combinations after a move based on which bank the farmer and each object occupy.</dd>
+              <dt>Design decisions</dt><dd>Represent object and boat positions as state and evaluate the puzzle rules after a simulated crossing.</dd>
+              <dt>Testing strategy</dt><dd>Trace a valid solution and try leaving the wolf with the goat or the goat with the cabbage while the farmer is across the river.</dd>
+              <dt>Key takeaway</dt><dd>Explicit state makes it easier to explain why a move is legal and pinpoint the move that first breaks a rule.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">State modeling</span><span class="tag">OOP</span></div><span class="status">Public repository link pending</span>
+        </article>
+        <article class="card"><h3>Tic-Tac-Toe</h3><p>A Java game project exploring player interaction, turn-based game logic, and game-state management.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Translate player coordinates into board updates while tracking turns, wins, and draws.</dd>
+              <dt>Design decisions</dt><dd>Use an array to hold the board and Java methods and loops to process input and evaluate game state.</dd>
+              <dt>Testing strategy</dt><dd>The repository records a sample game ending in a Player 1 win. Further cases to check include a draw, an occupied square, and starting a second round.</dd>
+              <dt>Key takeaway</dt><dd>A successful game verifies the main path. Invalid input and repeated rounds exercise different parts of the game state.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Game logic</span></div><a class="cardlink" href="https://github.com/shinyhero87/TicTacToe" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+        </article>
+        <article class="card"><h3>Clock &amp; ClockShop</h3><p>A Java class-design project centered on constructors, encapsulation, and validating clock data.</p>
+          <details class="project-notes">
+            <summary>Technical notes</summary>
+            <dl>
+              <dt>Challenge</dt><dd>Keep individual clock values valid while loading and organizing a collection of clocks.</dd>
+              <dt>Design decisions</dt><dd>Use constructors and encapsulation for clock data. The shop application adds file input and output, sorting, and searching.</dd>
+              <dt>Testing strategy</dt><dd>Check valid and invalid clock data, then load a sample file and verify sort order, search hits and misses, and the saved output.</dd>
+              <dt>Key takeaway</dt><dd>Keeping validation with the clock object lets collection operations work with consistent data.</dd>
+            </dl>
+          </details>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">OOP</span></div><span class="status">Public repository link pending</span>
+        </article>
+      </div>
+    </section>
+    <section id="resume"><h2 data-number="05">Resume &amp; cover letter.</h2><p class="intro">My background, technical skills, and experience in two downloadable documents. I welcome software engineering internships and opportunities to contribute to practical software projects.</p><div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">View resume (PDF)</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">View cover letter (PDF)</a></div>
+    </section>
+    <section id="contact"><h2 data-number="06">Let’s connect.</h2><p class="intro">I'm continuing to build my skills and portfolio as I work toward a career in software engineering. Follow my work and explore my repositories on GitHub.</p><p><a href="mailto:blakelacroix@gmail.com">blakelacroix@gmail.com</a> · Tacoma, Washington</p><a class="btn primary" href="https://github.com/shinyhero87" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a></section>
+  </main>
+  <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V3</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages<br><button class="spotlight-toggle" id="spotlight-toggle" aria-pressed="true" type="button">Cursor light: on</button></div></footer>
+<button class="time-button" id="time-travel" type="button" aria-label="Time travel: explore portfolio versions" aria-haspopup="dialog"><span>TIME TRAVEL</span><span class="time-box" aria-hidden="true"></span></button>
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-inner"><div class="welcome-copy"><div class="kicker">Blake LaCroix / Portfolio</div>
+    <h2 id="welcome-title">From the<br>machine shop<br><em>to software.</em></h2>
+    <div class="actions"><button class="btn primary" id="enter-workshop" autofocus>Enter the workshop →</button><a href="#projects" id="welcome-projects">Skip to projects</a></div>
+  </div><div class="dial" aria-hidden="true"><div class="dial-face"><span>0</span><b>BL</b><i></i></div></div></div>
+</dialog>
+<dialog id="project-book" aria-labelledby="book-heading">
+  <div class="chapter-tabs" role="group" aria-label="Notebook chapters">
+    <button type="button" data-chapter="">Index</button>
+    <button type="button" data-chapter="Java">I · Java</button>
+    <button type="button" data-chapter="Swing">II · Swing</button>
+    <button type="button" data-chapter="HTML">III · HTML</button>
+  </div>
+  <div class="book-spread">
+    <div class="book-index"><h2 id="book-heading">Project notebook</h2><p id="book-count"></p><div id="book-entries" role="group" aria-label="Choose a project"></div></div>
+    <article class="book-page" aria-live="polite"><p id="chapter-heading"></p><h3></h3><div class="book-body"></div></article>
+  </div>
+  <form method="dialog" class="book-close"><button class="btn" autofocus>Close notebook</button></form>
+</dialog>
+<dialog id="document-folder" aria-labelledby="folder-title"><form method="dialog"><button class="btn">Close</button></form><h2 id="folder-title">Document folder</h2><div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">View résumé</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">View cover letter</a></div></dialog>
+<dialog id="warehouse-demo" aria-labelledby="warehouse-heading">
+  <header><h2 id="warehouse-heading">Warehouse inventory</h2><form method="dialog"><button class="btn">Close</button></form></header>
+  <p id="warehouse-usage"></p>
+  <details><summary>Set warehouse limits</summary>
+    <form id="warehouse-setup"><div class="warehouse-fields">
+      <label>Total pallet capacity<input name="capacity" type="number" min="1" max="2147483647" value="20" required></label>
+      <label>Pallet limit per item<input name="limit" type="number" min="1" max="2147483647" value="8" required></label>
+    </div><button class="btn" type="submit">Start empty warehouse</button></form>
+  </details>
+  <form id="warehouse-transfer"><div class="warehouse-fields">
+    <label>Item code<input name="code" type="number" min="1" max="2147483647" value="101" required></label>
+    <label>Pallet count<input name="quantity" type="number" min="1" max="2147483647" value="5" required></label>
+  </div><div class="warehouse-actions"><button class="btn primary" value="receive">Receive</button><button class="btn" value="ship">Ship</button></div></form>
+  <p id="warehouse-result" role="status"></p>
+  <table aria-label="Current inventory"><thead><tr><th scope="col">Item code</th><th scope="col">Pallets stored</th></tr></thead><tbody></tbody></table>
+</dialog>
+<dialog id="document-dialog" aria-labelledby="document-dialog-title">
+  <header><h2 id="document-dialog-title">Blake LaCroix · Résumé</h2><a href="resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a><form method="dialog"><button autofocus>Close</button></form></header>
+  <iframe title="Blake LaCroix’s résumé"></iframe>
+</dialog>
+<dialog id="versions" aria-labelledby="versions-title"><button class="close-dialog" id="close-versions" aria-label="Close version history" type="button">×</button><div class="kicker">A LITTLE TIME TRAVEL</div><h2 id="versions-title">Every version tells a story.</h2><p>A record of learning, building, and making things a little better.</p><div class="version-grid"><a class="version-card" href="classic.html"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 01</span><strong>The foundation</strong><small>Original portfolio<br>October 2026 · View Classic →</small></a><a class="version-card" href="workshop-predecessor.html"><span class="version-number">VERSION 02</span><strong>In a new light</strong><small>Open the previous portfolio →</small></a><div class="version-card version-current"><span class="version-number">VERSION 03 / ARCHIVE</span><strong>Blake’s Workshop</strong><small>You are viewing the saved workshop.</small></div><a class="version-card" href="index.html"><span class="version-number">VERSION 04 / CURRENT</span><strong>Oak &amp; Paper</strong><small>Visit the current portfolio →</small></a></div><p style="font-size:.82rem">The Classic page is a saved, working copy of the previous design. Future redesigns can join the collection.</p></dialog>
+<script>
+const root=document.documentElement, lightButton=document.getElementById('spotlight-toggle');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer: fine)');
+let enabled=!reduced.matches, pending=false, x=innerWidth*.65, y=innerHeight*.22;
+function setLight(){document.body.classList.toggle('no-spotlight',!enabled);lightButton.setAttribute('aria-pressed',String(enabled));lightButton.textContent='Cursor light: '+(enabled?'on':'off');}
+setLight();lightButton.addEventListener('click',()=>{enabled=!enabled;setLight();});
+window.addEventListener('pointermove',event=>{if(!enabled||reduced.matches||!fine.matches)return;x=event.clientX;y=event.clientY;if(!pending){pending=true;requestAnimationFrame(()=>{root.style.setProperty('--mouse-x',x+'px');root.style.setProperty('--mouse-y',y+'px');pending=false;});}},{passive:true});
+reduced.addEventListener('change',()=>{enabled=!reduced.matches;setLight();});
+const versions=document.getElementById('versions'),travel=document.getElementById('time-travel');
+travel.addEventListener('click',()=>versions.showModal());document.getElementById('close-versions').addEventListener('click',()=>versions.close());
+versions.addEventListener('click',event=>{const r=versions.getBoundingClientRect();if(event.target===versions&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))versions.close();});
+versions.addEventListener('close',()=>travel.focus());
+const navLinks=[...document.querySelectorAll('nav a')];
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){navLinks.forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}}},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main section[id]').forEach(section=>observer.observe(section));}
+</script>
+<script>
+const documentDialog = document.getElementById('document-dialog');
+const documentFrame = documentDialog.querySelector('iframe');
+document.querySelectorAll('[data-document-title]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !documentDialog.showModal) return;
+    event.preventDefault();
+    const title = 'Blake LaCroix · ' + link.dataset.documentTitle;
+    documentDialog.querySelector('h2').textContent = title;
+    documentDialog.querySelector('header a').href = link.href;
+    documentFrame.title = title;
+    documentFrame.src = link.href + '#navpanes=0&pagemode=none&view=FitH';
+    documentDialog.showModal();
+  });
+});
+documentDialog.addEventListener('close', () => documentFrame.removeAttribute('src'));
+documentDialog.addEventListener('click', event => {
+  const bounds = documentDialog.getBoundingClientRect();
+  if (event.target === documentDialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom)) documentDialog.close();
+});
+
+{
+  const demo = document.querySelector('#warehouse-demo');
+  const setup = demo.querySelector('#warehouse-setup');
+  const transfer = demo.querySelector('#warehouse-transfer');
+  const inventory = new Map();
+  let capacity = setup.elements.capacity.valueAsNumber;
+  let limit = setup.elements.limit.valueAsNumber;
+  let stored = 0;
+
+  function render(message) {
+    demo.querySelector('#warehouse-usage').textContent =
+      stored + ' of ' + capacity + ' pallet spaces occupied · Limit ' + limit + ' per item';
+    demo.querySelector('#warehouse-result').textContent = message;
+    const body = demo.querySelector('tbody');
+    body.replaceChildren();
+    if (!inventory.size) {
+      const cell = body.insertRow().insertCell();
+      cell.colSpan = 2;
+      cell.textContent = 'Warehouse is empty';
+    }
+    for (const [code, pallets] of inventory) {
+      const row = body.insertRow();
+      row.insertCell().textContent = code;
+      row.insertCell().textContent = pallets;
+    }
+  }
+
+  setup.addEventListener('submit', event => {
+    event.preventDefault();
+    capacity = setup.elements.capacity.valueAsNumber;
+    limit = setup.elements.limit.valueAsNumber;
+    inventory.clear();
+    stored = 0;
+    render('Started an empty warehouse.');
+  });
+
+  transfer.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = transfer.elements.code.valueAsNumber;
+    const requested = transfer.elements.quantity.valueAsNumber;
+    const available = inventory.get(code) || 0;
+    const shipping = event.submitter?.value === 'ship';
+    const moved = shipping ? Math.min(requested, available) :
+      Math.min(requested, capacity - stored, limit - available);
+    const change = shipping ? -moved : moved;
+    const balance = available + change;
+    if (balance) inventory.set(code, balance);
+    else inventory.delete(code);
+    stored += change;
+    const message = shipping ? moved + ' shipped · ' + (requested - moved) + ' unfilled' :
+      moved + ' stored · ' + (requested - moved) + ' left on the truck';
+    render('Item ' + code + ' · ' + message);
+  });
+
+  document.querySelector('#warehouse-launch').addEventListener('click', () => demo.showModal());
+  render('');
+}
+
+const welcome = document.getElementById('welcome');
+let visited = false;
+try { visited = sessionStorage.getItem('workshop-entered') === 'yes'; } catch {}
+if (!location.hash && !visited && welcome.showModal) welcome.showModal();
+welcome.addEventListener('close', () => {
+  try { sessionStorage.setItem('workshop-entered', 'yes'); } catch {}
+});
+document.getElementById('enter-workshop').addEventListener('click', () => {
+  welcome.close();
+  document.getElementById('home').focus({preventScroll:true});
+});
+document.getElementById('welcome-projects').addEventListener('click', () => welcome.close());
+document.getElementById('bench-warehouse').addEventListener('click', () => document.getElementById('warehouse-demo').showModal());
+const folder = document.getElementById('document-folder');
+document.getElementById('bench-folder').addEventListener('click', () => folder.showModal());
+
+const projectBook = document.getElementById('project-book');
+const entries = projectBook.querySelector('#book-entries');
+const portfolioProjects = [...document.querySelectorAll('#projects article')];
+function readProject(card, selection) {
+  for (const button of entries.children) button.setAttribute('aria-pressed', String(button === selection));
+  projectBook.querySelector('h3').textContent = card.querySelector('h3').textContent;
+  const body = projectBook.querySelector('.book-body');
+  body.replaceChildren();
+  for (const item of card.querySelectorAll(':scope > p:not(.status), .project-notes dl, a.cardlink, :scope > .status')) {
+    body.append(item.cloneNode(true));
+  }
+  if (card.querySelector('[data-play-snake]')) {
+    const launch = document.createElement('button');
+    launch.type = 'button'; launch.className = 'btn primary';
+    launch.dataset.playSnake = ''; launch.textContent = 'Play Snake';
+    launch.setAttribute('aria-haspopup', 'dialog'); launch.setAttribute('aria-controls', 'snake-demo');
+    const row = document.createElement('p'); row.append(launch); body.append(row);
+  }
+  if (card.querySelector('#warehouse-launch')) {
+    const launch = document.createElement('button');
+    launch.className = 'btn primary';
+    launch.textContent = 'Try Warehouse';
+    launch.onclick = () => document.getElementById('warehouse-demo').showModal();
+    const row = document.createElement('p');
+    row.append(launch);
+    body.append(row);
+  }
+}
+const chapters = [...projectBook.querySelectorAll('[data-chapter]')];
+function selectChapter(tool) {
+  const active = chapters.find(button => button.dataset.chapter === tool);
+  for (const button of chapters) button.setAttribute('aria-pressed', String(button === active));
+  document.getElementById('chapter-heading').textContent = tool ? 'Chapter ' + active.textContent : 'Project index';
+  const cards = portfolioProjects.filter(card => !tool || [...card.querySelectorAll('.tag')].some(tag => tag.textContent === tool));
+  entries.replaceChildren();
+  projectBook.querySelector('#book-count').textContent = (tool ? tool + ' · ' : '') + cards.length + (cards.length === 1 ? ' project' : ' projects');
+  for (const card of cards) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('h3').textContent;
+    button.onclick = () => readProject(card, button);
+    entries.append(button);
+  }
+  readProject(cards[0], entries.firstElementChild);
+}
+for (const button of chapters) {
+  button.addEventListener('click', () => selectChapter(button.dataset.chapter));
+}
+function openProjectBook(tool = '') {
+  selectChapter(tool);
+  projectBook.showModal();
+}
+document.getElementById('bench-notebook').addEventListener('click', () => openProjectBook());
+for (const tool of document.querySelectorAll('.peg-tool')) {
+  tool.addEventListener('click', () => openProjectBook(tool.dataset.tool));
+}
+</script><dialog id="snake-demo" aria-labelledby="snake-heading">
+  <header><h2 id="snake-heading">Snake Game</h2><form method="dialog"><button class="btn" aria-label="Close Snake">Close</button></form></header>
+  <div class="snake-toolbar">
+    <label>Difficulty <select id="snake-mode"><option value="easy">Easy</option><option value="hard">Hard</option></select></label>
+    <button type="button" id="snake-new" class="btn primary">New game</button>
+    <button type="button" id="snake-pause" class="btn" disabled>Pause</button>
+  </div>
+  <div class="snake-stats"><span>Score: <strong id="snake-score">0</strong></span><span>Best: <strong id="snake-best">0</strong></span><span id="snake-speed">400 ms / move</span></div>
+  <canvas id="snake-board" width="480" height="480" tabindex="0" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-describedby="snake-message snake-help">Snake needs a browser with canvas support.</canvas>
+  <p id="snake-message" role="status" aria-live="polite"></p>
+  <div class="snake-controls" role="group" aria-label="Touch direction controls">
+    <button type="button" class="btn" data-direction="up" aria-label="Move up">↑</button>
+    <button type="button" class="btn" data-direction="left" aria-label="Move left">←</button>
+    <button type="button" class="btn" data-direction="down" aria-label="Move down">↓</button>
+    <button type="button" class="btn" data-direction="right" aria-label="Move right">→</button>
+  </div>
+  <p class="snake-help" id="snake-help">Arrow keys / WASD, swipe, or tap to steer. P to pause. Food earns 10 points. Easy stays at 400 ms; Hard speeds up to 100 ms. Changing difficulty starts a new game. Best score is saved on this browser.</p>
+  <p class="snake-help">Browser adaptation of our Java Swing project. <a href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View the original Java source ↗</a></p>
+</dialog>
+<script src="projects/snake/engine.js"></script>
+<script src="projects/snake/browser.js"></script>
+</body>
+</html>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Blake LaCroix's computer science portfolio: Java applications, web development, and systems engineering interests.">
-  <meta name="theme-color" content="#251e1b">
-  <title>Blake LaCroix | Software Engineering Portfolio</title>
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Blake’s Workshop — Oak &amp; Paper | Blake LaCroix</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#17263a;--text:#ecf3fc;--muted:#a9bad0;--blue:#73b8ff;--line:#2c4058;--mint:#6be1bc}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -181,10 +181,11 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 
 </style>
 <link rel="stylesheet" href="projects/snake/browser.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap">
 <style>
 .brand,.workshop-hero h1,section h2,.bench-panel h2,#welcome h2{font-family:"Noto Serif",Georgia,serif}
 </style>
+<link rel="stylesheet" href="assets/oak-paper.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -200,9 +201,10 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
     <div class="hero workshop-hero" id="home" tabindex="-1">
       <div class="hero-copy">
         <div class="maker"><img src="assets/blake-headshot.png" width="144" height="144" alt="Blake LaCroix"><span>Blake LaCroix<br><small>Software engineering portfolio</small></span></div>
+        <p class="hero-kicker">SOFTWARE · CRAFT · CURIOSITY</p>
         <h1>Blake’s<br><em>Workshop.</em></h1>
         <p class="lead">I’m a journeyman machinist, Marine Corps veteran, and computer science student. This is where I share the software I build.</p>
-        <a class="bench-link" href="#about">Meet Blake <span aria-hidden="true">↓</span></a>
+        <a class="bench-link" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
       </div>
       <div class="bench-panel">
         <h2>On the workbench</h2>
@@ -225,6 +227,7 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
           <button id="bench-notebook" type="button" class="bench-item" aria-haspopup="dialog" aria-controls="project-book"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></button>
           <button type="button" class="bench-item" id="bench-folder" aria-haspopup="dialog" aria-controls="document-folder"><span class="prop folder" aria-hidden="true"><i></i></span><span>Résumé &amp; letter</span></button>
         </div>
+        <p class="bench-caption">Pick something up. There’s a project behind every object.</p>
       </div>
     </div>
     <section id="about">
@@ -345,15 +348,15 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
     <section id="resume"><h2 data-number="05">Resume &amp; cover letter.</h2><p class="intro">My background, technical skills, and experience in two downloadable documents. I welcome software engineering internships and opportunities to contribute to practical software projects.</p><div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">View resume (PDF)</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">View cover letter (PDF)</a></div>
     </section>
     <section id="contact"><h2 data-number="06">Let’s connect.</h2><p class="intro">I'm continuing to build my skills and portfolio as I work toward a career in software engineering. Follow my work and explore my repositories on GitHub.</p><p><a href="mailto:blakelacroix@gmail.com">blakelacroix@gmail.com</a> · Tacoma, Washington</p><a class="btn primary" href="https://github.com/shinyhero87" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a></section>
+    <section class="design-note" id="design" aria-labelledby="design-heading">
+      <div><span class="kicker">DESIGN NOTES / ITERATION 04</span><h2 id="design-heading">A little less.<br>A little more room.</h2></div>
+      <div><p>I wanted this iteration of my portfolio to take a more minimalist approach. I was inspired by Japandi—the meeting of Japanese simplicity and Danish warmth—and the way it makes space for materials, craftsmanship, and everyday usefulness. Oak &amp; Paper brings that feeling into my workshop with a warm cream background, pale wood, moss-green accents, and quiet serif headings. I kept the playful objects and hands-on projects, while giving everything more room to breathe.</p>
+      <div class="materials" aria-label="Design palette"><span><i style="background:#f5f1e8" aria-hidden="true"></i>Paper</span><span><i style="background:#d5b98f" aria-hidden="true"></i>Oak</span><span><i style="background:#4f6348" aria-hidden="true"></i>Moss</span></div></div>
+    </section>
   </main>
-  <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V3</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages<br><button class="spotlight-toggle" id="spotlight-toggle" aria-pressed="true" type="button">Cursor light: on</button></div></footer>
+  <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V4 · OAK &amp; PAPER</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</div></footer>
 <button class="time-button" id="time-travel" type="button" aria-label="Time travel: explore portfolio versions" aria-haspopup="dialog"><span>TIME TRAVEL</span><span class="time-box" aria-hidden="true"></span></button>
-<dialog id="welcome" aria-labelledby="welcome-title">
-  <div class="welcome-inner"><div class="welcome-copy"><div class="kicker">Blake LaCroix / Portfolio</div>
-    <h2 id="welcome-title">From the<br>machine shop<br><em>to software.</em></h2>
-    <div class="actions"><button class="btn primary" id="enter-workshop" autofocus>Enter the workshop →</button><a href="#projects" id="welcome-projects">Skip to projects</a></div>
-  </div><div class="dial" aria-hidden="true"><div class="dial-face"><span>0</span><b>BL</b><i></i></div></div></div>
-</dialog>
+
 <dialog id="project-book" aria-labelledby="book-heading">
   <div class="chapter-tabs" role="group" aria-label="Notebook chapters">
     <button type="button" data-chapter="">Index</button>
@@ -388,15 +391,8 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
   <header><h2 id="document-dialog-title">Blake LaCroix · Résumé</h2><a href="resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a><form method="dialog"><button autofocus>Close</button></form></header>
   <iframe title="Blake LaCroix’s résumé"></iframe>
 </dialog>
-<dialog id="versions" aria-labelledby="versions-title"><button class="close-dialog" id="close-versions" aria-label="Close version history" type="button">×</button><div class="kicker">A LITTLE TIME TRAVEL</div><h2 id="versions-title">Every version tells a story.</h2><p>A record of learning, building, and making things a little better.</p><div class="version-grid"><a class="version-card" href="classic.html"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 01</span><strong>The foundation</strong><small>Original portfolio<br>October 2026 · View Classic →</small></a><a class="version-card" href="workshop-predecessor.html"><span class="version-number">VERSION 02</span><strong>In a new light</strong><small>Open the previous portfolio →</small></a><div class="version-card version-current"><span class="version-number">VERSION 03 / CURRENT</span><strong>Blake’s Workshop</strong><small>You are here</small></div></div><p style="font-size:.82rem">The Classic page is a saved, working copy of the previous design. Future redesigns can join the collection.</p></dialog>
+<dialog id="versions" aria-labelledby="versions-title"><button class="close-dialog" id="close-versions" aria-label="Close version history" type="button">×</button><div class="kicker">A LITTLE TIME TRAVEL</div><h2 id="versions-title">Every version tells a story.</h2><p>A record of learning, building, and making things a little better.</p><div class="version-grid"><a class="version-card" href="classic.html"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 01</span><strong>The foundation</strong><small>Original portfolio<br>October 2026 · View Classic →</small></a><a class="version-card" href="workshop-predecessor.html"><span class="version-number">VERSION 02</span><strong>In a new light</strong><small>Open the previous portfolio →</small></a><a class="version-card" href="workshop-v3.html"><span class="version-number">VERSION 03</span><strong>Blake’s Workshop</strong><small>The original warm, dark workshop →</small></a><div class="version-card version-current"><span class="version-number">VERSION 04 / CURRENT</span><strong>Oak &amp; Paper</strong><small>A minimalist workshop inspired by Japandi.</small></div></div><p style="font-size:.82rem">Each version records a different direction. Oak &amp; Paper explores a minimalist approach inspired by Japanese and Danish design.</p></dialog>
 <script>
-const root=document.documentElement, lightButton=document.getElementById('spotlight-toggle');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer: fine)');
-let enabled=!reduced.matches, pending=false, x=innerWidth*.65, y=innerHeight*.22;
-function setLight(){document.body.classList.toggle('no-spotlight',!enabled);lightButton.setAttribute('aria-pressed',String(enabled));lightButton.textContent='Cursor light: '+(enabled?'on':'off');}
-setLight();lightButton.addEventListener('click',()=>{enabled=!enabled;setLight();});
-window.addEventListener('pointermove',event=>{if(!enabled||reduced.matches||!fine.matches)return;x=event.clientX;y=event.clientY;if(!pending){pending=true;requestAnimationFrame(()=>{root.style.setProperty('--mouse-x',x+'px');root.style.setProperty('--mouse-y',y+'px');pending=false;});}},{passive:true});
-reduced.addEventListener('change',()=>{enabled=!reduced.matches;setLight();});
 const versions=document.getElementById('versions'),travel=document.getElementById('time-travel');
 travel.addEventListener('click',()=>versions.showModal());document.getElementById('close-versions').addEventListener('click',()=>versions.close());
 versions.addEventListener('click',event=>{const r=versions.getBoundingClientRect();if(event.target===versions&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))versions.close();});
@@ -484,18 +480,6 @@ documentDialog.addEventListener('click', event => {
   render('');
 }
 
-const welcome = document.getElementById('welcome');
-let visited = false;
-try { visited = sessionStorage.getItem('workshop-entered') === 'yes'; } catch {}
-if (!location.hash && !visited && welcome.showModal) welcome.showModal();
-welcome.addEventListener('close', () => {
-  try { sessionStorage.setItem('workshop-entered', 'yes'); } catch {}
-});
-document.getElementById('enter-workshop').addEventListener('click', () => {
-  welcome.close();
-  document.getElementById('home').focus({preventScroll:true});
-});
-document.getElementById('welcome-projects').addEventListener('click', () => welcome.close());
 document.getElementById('bench-warehouse').addEventListener('click', () => document.getElementById('warehouse-demo').showModal());
 const folder = document.getElementById('document-folder');
 document.getElementById('bench-folder').addEventListener('click', () => folder.showModal());
