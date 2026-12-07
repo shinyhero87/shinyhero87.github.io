@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Blake LaCroix's computer science portfolio: Java applications, web development, and systems engineering interests.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#f3eadb">
   <title>Blake LaCroix | Software Engineering Portfolio</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#17263a;--text:#ecf3fc;--muted:#a9bad0;--blue:#73b8ff;--line:#2c4058;--mint:#6be1bc}
@@ -79,6 +79,50 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
 #warehouse-demo table{width:100%;border-collapse:collapse}
 #warehouse-demo th,#warehouse-demo td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 #warehouse-result{color:var(--mint);min-height:1.6em}
+
+/* Workshop palette and surfaces */
+:root{color-scheme:light;--bg:#f3eadb;--panel:#faf3e8;--panel2:#e6d7c2;--text:#35281f;--muted:#645246;--line:#beaa91;--mint:#884124;--blue:#783b29;--ink-on-accent:#fff6e8;--wood:#b78053;--glow:#cc915126}
+:root[data-palette="rose"]{--bg:#f2e5df;--panel:#fcf2ed;--panel2:#e6cfc8;--text:#3e292b;--muted:#694e50;--line:#c6a6a0;--mint:#843f49;--blue:#743641;--wood:#af7767;--glow:#bb787c26}
+:root[data-palette="walnut"]{color-scheme:dark;--bg:#251e1b;--panel:#302823;--panel2:#42352d;--text:#f0e1ce;--muted:#d3bda9;--line:#816a58;--mint:#edb68b;--blue:#f3c8a4;--ink-on-accent:#332217;--wood:#825936;--glow:#edb68b12}
+body::before{background:radial-gradient(600px circle at var(--mouse-x,60vw) var(--mouse-y,25vh),var(--glow),transparent 85%)}
+::selection{background:var(--mint);color:var(--ink-on-accent)}
+.topbar,dialog,.version-card,.spotlight-toggle{background:var(--panel);border-color:var(--line);color:var(--text)}
+.brand:before{content:none}.brand,.workshop-hero h1,section h2,.bench-panel h2,#welcome h2{font-family:Georgia,'Times New Roman',serif}
+.brand{font-size:1.4rem}.topbar{border-bottom:1px solid var(--line)}
+.btn,.skill,.tag,#document-dialog button{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.btn.primary,.skip{background:var(--mint);color:var(--ink-on-accent)}a:hover,.cardlink:hover{color:var(--mint)}
+.card,.card.featured,.card:hover,.card.featured:hover{background:var(--panel);border-color:var(--line);box-shadow:none}
+.card.featured:before{display:none}.card.featured{border-top:3px solid var(--mint)}
+.timeline{border-color:var(--line)}.timeline li:before{box-shadow:0 0 0 5px var(--bg)}
+.status,.time-button,.close-dialog{color:var(--muted)}.cardlink,.tag,.version-number{color:var(--mint)}
+dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.workshop-hero{min-height:0;padding:clamp(48px,8vw,100px) 0;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,74px);align-items:center}
+.maker{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.94rem;line-height:1.4}.maker img{object-fit:cover;object-position:center 22%;border-radius:50%}.maker small{font-weight:400;color:var(--muted)}
+.workshop-hero h1,#welcome h2{font-weight:400;letter-spacing:-.065em;line-height:.92}
+.workshop-hero h1{font-size:clamp(3.7rem,7.1vw,6.4rem)}
+.workshop-hero em,#welcome em{font-weight:400;color:var(--mint)}.bench-link{font-weight:700;text-underline-offset:5px}
+.bench-panel{min-width:0;padding:clamp(16px,2.5vw,32px);border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:4px 6px 0 var(--panel2)}
+.bench-panel h2{font-weight:400;font-size:1.7rem;margin:0 0 14px}
+.workbench{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:36px 5px 15px;background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:6px;isolation:isolate}
+.workbench:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:100px;height:26px;border-bottom:5px solid #835634;background:repeating-linear-gradient(2deg,transparent 0 7px,#6c442625 8px 9px),var(--wood);box-shadow:0 5px 7px #583d2520}
+.bench-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:0 1px;border:0;background:transparent;color:var(--text);cursor:pointer;text-decoration:none;text-align:center;font:600 .82rem/1.35 system-ui}
+.bench-item:hover{color:var(--mint)}.prop{position:relative;display:block;width:clamp(48px,6vw,78px);height:70px;filter:drop-shadow(2px 4px 2px #52372535);transition:transform .2s}
+.bench-item:hover .prop,.bench-item:focus-visible .prop{transform:translateY(-5px) rotate(-3deg)}
+.crate{height:55px;margin-top:15px;border:4px solid #8b593b;background:repeating-linear-gradient(0deg,#cd9566 0 13px,#825135 14px 16px);box-shadow:inset 0 0 0 2px #dcaa7d}
+.crate:after{content:"";position:absolute;inset:0;background:linear-gradient(33deg,transparent 43%,#704b33 44%,#d6a77c 46% 55%,#805337 57%,transparent 58%)}
+.notebook{width:clamp(44px,5vw,60px);border-radius:3px 7px 5px 3px;border-left:6px solid #62402f;background:#994f37;box-shadow:inset -2px -5px #dfc5a0;transform:rotate(-7deg)}
+.notebook:before{content:"";position:absolute;inset:14px 9px auto;height:18px;background:repeating-linear-gradient(#efdfc3 0 6px,#b3987a 7px)}
+.folder{height:46px;margin-top:24px;border-radius:3px;background:#ad743e}.folder:before{content:"";position:absolute;top:-7px;left:0;width:44%;height:9px;border-radius:4px 4px 0 0;background:#ad743e}.folder i{position:absolute;inset:4px 5px;background:#fff0d9;transform:rotate(-7deg)}.folder:after{content:"";position:absolute;inset:9px -2px 0;border-radius:3px;background:#d4a35e;transform:skew(-5deg)}
+.palette-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.palette-bar select{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:7px}
+#welcome{width:min(900px,94vw);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.welcome-inner{display:grid;grid-template-columns:1.25fr .85fr;align-items:center;gap:24px;padding:clamp(24px,5vw,64px);background-image:linear-gradient(var(--glow) 1px,transparent 1px),linear-gradient(90deg,var(--glow) 1px,transparent 1px);background-size:24px 24px}
+#welcome h2{margin:24px 0;font-size:clamp(3rem,6.4vw,6rem)}#welcome .actions{align-items:center;font-size:.86rem}#welcome button{cursor:pointer}
+.dial{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;padding:12px;background:linear-gradient(135deg,#bf9c76,#665043);box-shadow:3px 8px 14px #392a242e}
+.dial-face{position:relative;display:grid;place-items:center;border:6px solid #e1cfb3;border-radius:50%;width:100%;height:100%;background:radial-gradient(circle,#f3e7d3 0 58%,transparent 59%),repeating-conic-gradient(#5d4839 0 1deg,#f0dfc4 1deg 6deg);color:#5d4839;font-family:Georgia,serif}
+.dial-face span{position:absolute;top:16%;font-size:1rem}.dial-face b{position:absolute;bottom:19%;font-style:italic}.dial-face i{position:absolute;bottom:50%;left:49%;height:35%;width:2%;background:#913e2b;transform-origin:bottom;transform:rotate(48deg);border-radius:100% 100% 2px 2px}.dial-face:after{content:"";width:9%;height:9%;background:#70513d;border-radius:50%}
+#document-folder form{text-align:right}#document-folder button{cursor:pointer}
+@media(max-width:800px){.workshop-hero{grid-template-columns:1fr}.bench-panel{width:100%}.prop{width:60px}.notebook{width:52px}}
+@media(max-width:560px){.welcome-inner{grid-template-columns:1fr}.dial{width:105px;grid-row:1}.welcome-copy .kicker{font-size:.68rem}#welcome h2{margin:14px 0}.workshop-hero{padding:40px 0}.bench-item{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -92,12 +136,23 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
     </div>
   </header>
   <main class="container">
-    <div class="hero" id="home"><div class="hero-copy">
-      <div class="kicker">BLAKE LACROIX / COMPUTER SCIENCE</div>
-      <h1>Precision.<br>Purpose.<br><span>Possibility.</span></h1>
-      <p class="lead">I'm Blake, a computer science student, Marine Corps veteran, and journeyman machinist bringing hands-on engineering experience to software development. I'm particularly interested in distributed systems, backend development, and complex technical applications.</p>
-      <div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">Resume (PDF)</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">Cover letter (PDF)</a><a class="btn" href="#projects">Explore projects →</a><a class="btn" href="https://github.com/shinyhero87" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
-    </div><div class="hero-art"><div class="orbit"></div><div class="orbit second"></div><figure class="hero-portrait"><img src="assets/blake-headshot.png" alt="Blake LaCroix" width="1122" height="1402" fetchpriority="high"><figcaption>BUILD / LEARN / ITERATE</figcaption></figure><span class="art-label one">FROM MACHINING</span><span class="art-label two">TO SOFTWARE</span></div></div>
+    <div class="hero workshop-hero" id="home" tabindex="-1">
+      <div class="hero-copy">
+        <div class="maker"><img src="assets/blake-headshot.png" width="48" height="48" alt="Blake LaCroix"><span>Blake LaCroix<br><small>Software engineering portfolio</small></span></div>
+        <h1>Blake’s<br><em>Workshop.</em></h1>
+        <p class="lead">I’m a journeyman machinist, Marine Corps veteran, and computer science student. This is where I share the software I build.</p>
+        <a class="bench-link" href="#about">Meet Blake <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="bench-panel">
+        <h2>On the workbench</h2>
+        <div class="workbench">
+          <button type="button" id="bench-warehouse" class="bench-item" aria-haspopup="dialog" aria-controls="warehouse-demo"><span class="prop crate" aria-hidden="true"><i></i></span><span>Try Warehouse</span></button>
+          <a href="#projects" class="bench-item"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></a>
+          <button type="button" class="bench-item" id="bench-folder" aria-haspopup="dialog" aria-controls="document-folder"><span class="prop folder" aria-hidden="true"><i></i></span><span>Résumé &amp; letter</span></button>
+        </div>
+        <div class="palette-bar"><label for="workshop-palette">Workshop palette</label><select id="workshop-palette"><option value="parchment">Parchment &amp; clay</option><option value="rose">Rosewood &amp; linen</option><option value="walnut">Walnut after dark</option></select></div>
+      </div>
+    </div>
     <section id="about">
       <h2 data-number="01">A different path to code.</h2>
       <div class="about">
@@ -217,8 +272,15 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
     </section>
     <section id="contact"><h2 data-number="06">Let’s connect.</h2><p class="intro">I'm continuing to build my skills and portfolio as I work toward a career in software engineering. Follow my work and explore my repositories on GitHub.</p><p><a href="mailto:blakelacroix@gmail.com">blakelacroix@gmail.com</a> · Tacoma, Washington</p><a class="btn primary" href="https://github.com/shinyhero87" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a></section>
   </main>
-  <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V2</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages<br><button class="spotlight-toggle" id="spotlight-toggle" aria-pressed="true" type="button">Cursor light: on</button></div></footer>
+  <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V3</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages<br><button class="spotlight-toggle" id="spotlight-toggle" aria-pressed="true" type="button">Cursor light: on</button></div></footer>
 <button class="time-button" id="time-travel" type="button" aria-label="Time travel: explore portfolio versions" aria-haspopup="dialog"><span>TIME TRAVEL</span><span class="time-box" aria-hidden="true"></span></button>
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-inner"><div class="welcome-copy"><div class="kicker">Blake LaCroix / Portfolio</div>
+    <h2 id="welcome-title">From the<br>machine shop<br><em>to software.</em></h2>
+    <div class="actions"><button class="btn primary" id="enter-workshop" autofocus>Enter the workshop →</button><a href="#projects" id="welcome-projects">Skip to projects</a></div>
+  </div><div class="dial" aria-hidden="true"><div class="dial-face"><span>0</span><b>BL</b><i></i></div></div></div>
+</dialog>
+<dialog id="document-folder" aria-labelledby="folder-title"><form method="dialog"><button class="btn">Close</button></form><h2 id="folder-title">Document folder</h2><div class="actions"><a class="btn primary" data-document-title="Résumé" href="resume.pdf">View résumé</a><a class="btn" data-document-title="Cover letter" href="cover-letter.pdf">View cover letter</a></div></dialog>
 <dialog id="warehouse-demo" aria-labelledby="warehouse-heading">
   <header><h2 id="warehouse-heading">Warehouse inventory</h2><form method="dialog"><button class="btn">Close</button></form></header>
   <p id="warehouse-usage"></p>
@@ -239,7 +301,7 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
   <header><h2 id="document-dialog-title">Blake LaCroix · Résumé</h2><a href="resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a><form method="dialog"><button autofocus>Close</button></form></header>
   <iframe title="Blake LaCroix’s résumé"></iframe>
 </dialog>
-<dialog id="versions" aria-labelledby="versions-title"><button class="close-dialog" id="close-versions" aria-label="Close version history" type="button">×</button><div class="kicker">A LITTLE TIME TRAVEL</div><h2 id="versions-title">Every version tells a story.</h2><p>A record of learning, building, and making things a little better.</p><div class="version-grid"><a class="version-card" href="classic.html"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 01</span><strong>The foundation</strong><small>Original portfolio<br>October 2026 · View Classic →</small></a><div class="version-card version-current"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 02 / CURRENT</span><strong>In a new light</strong><small>Interactive portfolio<br>October 2026 · You are here</small></div></div><p style="font-size:.82rem">The Classic page is a saved, working copy of the previous design. Future redesigns can join the collection.</p></dialog>
+<dialog id="versions" aria-labelledby="versions-title"><button class="close-dialog" id="close-versions" aria-label="Close version history" type="button">×</button><div class="kicker">A LITTLE TIME TRAVEL</div><h2 id="versions-title">Every version tells a story.</h2><p>A record of learning, building, and making things a little better.</p><div class="version-grid"><a class="version-card" href="classic.html"><div class="version-preview" aria-hidden="true"></div><span class="version-number">VERSION 01</span><strong>The foundation</strong><small>Original portfolio<br>October 2026 · View Classic →</small></a><a class="version-card" href="workshop-predecessor.html"><span class="version-number">VERSION 02</span><strong>In a new light</strong><small>Open the previous portfolio →</small></a><div class="version-card version-current"><span class="version-number">VERSION 03 / CURRENT</span><strong>Blake’s Workshop</strong><small>You are here</small></div></div><p style="font-size:.82rem">The Classic page is a saved, working copy of the previous design. Future redesigns can join the collection.</p></dialog>
 <script>
 const root=document.documentElement, lightButton=document.getElementById('spotlight-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer: fine)');
@@ -334,5 +396,36 @@ documentDialog.addEventListener('click', event => {
   document.querySelector('#warehouse-launch').addEventListener('click', () => demo.showModal());
   render('');
 }
+
+const palette = document.getElementById('workshop-palette');
+const welcome = document.getElementById('welcome');
+function setPalette(value) {
+  palette.value = value;
+  document.documentElement.dataset.palette = value;
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+}
+let visited = false;
+try {
+  const saved = localStorage.getItem('workshop-palette');
+  if (Array.from(palette.options).some(option => option.value === saved)) setPalette(saved);
+  visited = sessionStorage.getItem('workshop-entered') === 'yes';
+} catch {}
+palette.addEventListener('change', () => {
+  setPalette(palette.value);
+  try { localStorage.setItem('workshop-palette', palette.value); } catch {}
+});
+if (!location.hash && !visited && welcome.showModal) welcome.showModal();
+welcome.addEventListener('close', () => {
+  try { sessionStorage.setItem('workshop-entered', 'yes'); } catch {}
+});
+document.getElementById('enter-workshop').addEventListener('click', () => {
+  welcome.close();
+  document.getElementById('home').focus({preventScroll:true});
+});
+document.getElementById('welcome-projects').addEventListener('click', () => welcome.close());
+document.getElementById('bench-warehouse').addEventListener('click', () => document.getElementById('warehouse-demo').showModal());
+const folder = document.getElementById('document-folder');
+document.getElementById('bench-folder').addEventListener('click', () => folder.showModal());
 </script></body>
 </html>
