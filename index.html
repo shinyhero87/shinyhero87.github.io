@@ -164,6 +164,21 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
  body,body dialog{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%2334251e%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m6%206%2011%207-6%202z%22%20fill%3D%22%23ec9864%22%2F%3E%3C%2Fsvg%3E") 3 2,auto}
  body :is(a,button,summary,[role="button"]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%23d36e41%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%2337261d%22%2F%3E%3C%2Fsvg%3E") 3 2,pointer}
 }
+
+/* A small resident snake for the workbench. */
+.workbench{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bench-snake .snake-prop{width:clamp(60px,7vw,92px);height:70px;overflow:visible}
+.bench-snake .snake-body{d:path("M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43");animation:bench-slither 3.6s ease-in-out infinite}
+.bench-snake .snake-head{transform-origin:112px 44px;animation:bench-peek 3.6s ease-in-out infinite}
+.bench-snake .snake-tongue{transform-origin:125px 45px;animation:bench-tongue 6s ease-in-out infinite}
+@keyframes bench-slither{0%,100%{d:path("M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43")}50%{d:path("M 8 48 C 22 62 32 32 48 48 C 62 64 72 32 88 47 C 99 55 106 43 113 43")}}
+@keyframes bench-peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes bench-tongue{0%,85%,100%{opacity:0}88%,96%{opacity:1}}
+.bench-snake.is-wiggling .snake-prop{animation:bench-greeting .55s ease-in-out}
+@keyframes bench-greeting{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-5px) rotate(-9deg)}65%{transform:translateX(6px) rotate(7deg)}}
+@media(max-width:560px){.bench-snake .snake-prop{width:64px}.workbench{column-gap:3px}}
+@media(prefers-reduced-motion:reduce){.bench-snake .snake-body,.bench-snake .snake-head,.bench-snake .snake-tongue,.bench-snake.is-wiggling .snake-prop{animation:none}.bench-snake .snake-tongue{opacity:1}}
+
 </style>
 <link rel="stylesheet" href="projects/snake/browser.css">
 </head>
@@ -190,6 +205,19 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
         <div class="pegboard" role="group" aria-label="Browse projects by tool"><button type="button" class="peg-tool" data-tool="Java" aria-label="View projects using Java" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d9c8a8" d="M27 3a13 13 0 0 0-15 17L6 53a5 5 0 0 0 10 2l6-33A13 13 0 0 0 32 7l-8 8-6-4z"/><circle cx="11" cy="54" r="2" fill="#483529"/></svg><span>Java</span></button><button type="button" class="peg-tool" data-tool="Swing" aria-label="View projects using Swing" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#c7b9a3" d="m20 2 3 2-4 23-4-1z"/><path fill="#c48250" d="m13 23 9 2-1 7-2 2-4 23q-1 6-7 4t-4-6l6-22 2-2z"/><path stroke="#805034" stroke-width="2" d="m14 36-5 19"/></svg><span>Swing</span></button><button type="button" class="peg-tool" data-tool="HTML" aria-label="View projects using HTML" aria-haspopup="dialog" aria-controls="project-book"><svg aria-hidden="true" viewBox="0 0 40 64"><path fill="#d6ad73" d="m16 2 13 3-12 55-13-3z"/><path stroke="#65492f" stroke-width="2" d="m16 10 7 1m-9 7 4 1m-5 6 7 2m-9 6 4 1m-5 6 7 2m-9 6 4 1"/></svg><span>HTML</span></button></div>
         <div class="workbench">
           <button type="button" id="bench-warehouse" class="bench-item" aria-haspopup="dialog" aria-controls="warehouse-demo"><span class="prop crate" aria-hidden="true"><i></i></span><span>Try Warehouse</span></button>
+          <button type="button" id="bench-snake" class="bench-item bench-snake" data-play-snake aria-label="Play Snake" aria-haspopup="dialog" aria-controls="snake-demo">
+            <svg class="prop snake-prop" viewBox="0 0 144 80" aria-hidden="true" focusable="false">
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#45684a" stroke-width="16" stroke-linecap="round"/>
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#8abe73" stroke-width="11" stroke-linecap="round"/>
+              <path class="snake-body" d="M 8 48 C 22 30 32 64 48 48 C 62 32 72 62 88 47 C 99 36 106 43 113 43" fill="none" stroke="#cee5a3" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+              <g class="snake-head">
+                <path class="snake-tongue" d="M125 45h10m-1 0 4-3m-4 3 4 3" fill="none" stroke="#d8897b" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="114" cy="43" rx="14" ry="11" fill="#8abe73" stroke="#45684a" stroke-width="2.5"/>
+                <path d="M106 48q9 7 17-1" fill="none" stroke="#cee5a3" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="119" cy="39" r="3.2" fill="#263c2b"/><circle cx="120" cy="38" r="1" fill="#fff7dd"/>
+              </g>
+            </svg><span>Play Snake</span>
+          </button>
           <button id="bench-notebook" type="button" class="bench-item" aria-haspopup="dialog" aria-controls="project-book"><span class="prop notebook" aria-hidden="true"><i></i></span><span>Project notebook</span></button>
           <button type="button" class="bench-item" id="bench-folder" aria-haspopup="dialog" aria-controls="document-folder"><span class="prop folder" aria-hidden="true"><i></i></span><span>Résumé &amp; letter</span></button>
         </div>

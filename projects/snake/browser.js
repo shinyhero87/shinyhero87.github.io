@@ -65,8 +65,21 @@
     if (playing) { stop(); pause.textContent = 'Resume'; status.textContent = 'Paused. Choose Resume when ready.'; }
     else resume();
   }
+  let launchTimer;
+  function openGame() {
+    clearTimeout(launchTimer);
+    document.getElementById('bench-snake')?.classList.remove('is-wiggling');
+    if (!dialog.open) dialog.showModal();
+    reset(); canvas.focus();
+  }
   document.addEventListener('click', event => {
-    if (event.target.closest('[data-play-snake]')) { dialog.showModal(); reset(); canvas.focus(); }
+    const launch = event.target.closest('[data-play-snake]');
+    if (!launch) return;
+    if (launch.id === 'bench-snake' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (launch.classList.contains('is-wiggling')) return;
+      launch.classList.add('is-wiggling');
+      launchTimer = setTimeout(openGame, 550);
+    } else openGame();
   });
   dialog.addEventListener('close', stop);
   document.getElementById('snake-new').addEventListener('click', () => { reset(); canvas.focus(); });
