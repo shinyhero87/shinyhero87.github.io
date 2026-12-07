@@ -65,6 +65,20 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
 #document-dialog[open]{display:flex;flex-direction:column}#document-dialog header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
 #document-dialog h2{margin:0 auto 0 0;font-size:1.15rem}#document-dialog button{cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 14px}
 #document-dialog iframe{flex:1;width:100%;min-height:0;border:0;background:white}
+
+#warehouse-demo{box-sizing:border-box;width:min(620px,94vw);padding:clamp(18px,4vw,32px)}
+#warehouse-demo header,.warehouse-fields,.warehouse-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#warehouse-demo header{justify-content:space-between}
+#warehouse-demo h2{margin:0;font-size:1.5rem}
+#warehouse-demo label{display:grid;gap:5px;flex:1 1 130px;font-size:.88rem}
+#warehouse-demo input{box-sizing:border-box;width:100%;padding:9px;background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
+#warehouse-demo button,#warehouse-launch{cursor:pointer;font-family:inherit}
+#warehouse-demo .btn{padding:8px 14px}
+#warehouse-demo details{margin:16px 0}#warehouse-demo summary{cursor:pointer}
+.warehouse-fields,.warehouse-actions{margin:12px 0}
+#warehouse-demo table{width:100%;border-collapse:collapse}
+#warehouse-demo th,#warehouse-demo td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+#warehouse-result{color:var(--mint);min-height:1.6em}
 </style>
 </head>
 <body>
@@ -120,7 +134,7 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
               <dt>Key takeaway</dt><dd>A slot-reuse check found that receiving can place an existing item in an earlier empty slot. Checking for an existing item before reusing a slot would keep the count together and protect the per-item limit.</dd>
             </dl>
           </details>
-          <div class="tagline"><span class="tag">Java</span><span class="tag">Arrays</span><span class="tag">Class design</span></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/blob/main/projects/warehouse/Warehouse.java" target="_blank" rel="noopener noreferrer">View Warehouse.java on GitHub ↗</a>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Arrays</span><span class="tag">Class design</span></div><div class="warehouse-actions"><button id="warehouse-launch" class="btn primary" aria-haspopup="dialog" aria-controls="warehouse-demo">Try Warehouse</button></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/blob/main/projects/warehouse/Warehouse.java" target="_blank" rel="noopener noreferrer">View Warehouse.java on GitHub ↗</a>
         </article>
         <article class="card featured"><div class="kicker">Web development</div><h3>HTML Coursework — CIS 255</h3><p>A repository of web-development assignments and coursework, organized by unit and including a final-project folder.</p>
           <details class="project-notes">
@@ -205,6 +219,22 @@ dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;backgrou
   </main>
   <footer class="footer"><div class="container"><span class="version-label">PORTFOLIO / V2</span> &nbsp; © 2026 Blake LaCroix<br>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages<br><button class="spotlight-toggle" id="spotlight-toggle" aria-pressed="true" type="button">Cursor light: on</button></div></footer>
 <button class="time-button" id="time-travel" type="button" aria-label="Time travel: explore portfolio versions" aria-haspopup="dialog"><span>TIME TRAVEL</span><span class="time-box" aria-hidden="true"></span></button>
+<dialog id="warehouse-demo" aria-labelledby="warehouse-heading">
+  <header><h2 id="warehouse-heading">Warehouse inventory</h2><form method="dialog"><button class="btn">Close</button></form></header>
+  <p id="warehouse-usage"></p>
+  <details><summary>Set warehouse limits</summary>
+    <form id="warehouse-setup"><div class="warehouse-fields">
+      <label>Total pallet capacity<input name="capacity" type="number" min="1" max="2147483647" value="20" required></label>
+      <label>Pallet limit per item<input name="limit" type="number" min="1" max="2147483647" value="8" required></label>
+    </div><button class="btn" type="submit">Start empty warehouse</button></form>
+  </details>
+  <form id="warehouse-transfer"><div class="warehouse-fields">
+    <label>Item code<input name="code" type="number" min="1" max="2147483647" value="101" required></label>
+    <label>Pallet count<input name="quantity" type="number" min="1" max="2147483647" value="5" required></label>
+  </div><div class="warehouse-actions"><button class="btn primary" value="receive">Receive</button><button class="btn" value="ship">Ship</button></div></form>
+  <p id="warehouse-result" role="status"></p>
+  <table aria-label="Current inventory"><thead><tr><th scope="col">Item code</th><th scope="col">Pallets stored</th></tr></thead><tbody></tbody></table>
+</dialog>
 <dialog id="document-dialog" aria-labelledby="document-dialog-title">
   <header><h2 id="document-dialog-title">Blake LaCroix · Résumé</h2><a href="resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a><form method="dialog"><button autofocus>Close</button></form></header>
   <iframe title="Blake LaCroix’s résumé"></iframe>
@@ -246,5 +276,63 @@ documentDialog.addEventListener('click', event => {
   if (event.target === documentDialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
       event.clientY < bounds.top || event.clientY > bounds.bottom)) documentDialog.close();
 });
+
+{
+  const demo = document.querySelector('#warehouse-demo');
+  const setup = demo.querySelector('#warehouse-setup');
+  const transfer = demo.querySelector('#warehouse-transfer');
+  const inventory = new Map();
+  let capacity = setup.elements.capacity.valueAsNumber;
+  let limit = setup.elements.limit.valueAsNumber;
+  let stored = 0;
+
+  function render(message) {
+    demo.querySelector('#warehouse-usage').textContent =
+      stored + ' of ' + capacity + ' pallet spaces occupied · Limit ' + limit + ' per item';
+    demo.querySelector('#warehouse-result').textContent = message;
+    const body = demo.querySelector('tbody');
+    body.replaceChildren();
+    if (!inventory.size) {
+      const cell = body.insertRow().insertCell();
+      cell.colSpan = 2;
+      cell.textContent = 'Warehouse is empty';
+    }
+    for (const [code, pallets] of inventory) {
+      const row = body.insertRow();
+      row.insertCell().textContent = code;
+      row.insertCell().textContent = pallets;
+    }
+  }
+
+  setup.addEventListener('submit', event => {
+    event.preventDefault();
+    capacity = setup.elements.capacity.valueAsNumber;
+    limit = setup.elements.limit.valueAsNumber;
+    inventory.clear();
+    stored = 0;
+    render('Started an empty warehouse.');
+  });
+
+  transfer.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = transfer.elements.code.valueAsNumber;
+    const requested = transfer.elements.quantity.valueAsNumber;
+    const available = inventory.get(code) || 0;
+    const shipping = event.submitter?.value === 'ship';
+    const moved = shipping ? Math.min(requested, available) :
+      Math.min(requested, capacity - stored, limit - available);
+    const change = shipping ? -moved : moved;
+    const balance = available + change;
+    if (balance) inventory.set(code, balance);
+    else inventory.delete(code);
+    stored += change;
+    const message = shipping ? moved + ' shipped · ' + (requested - moved) + ' unfilled' :
+      moved + ' stored · ' + (requested - moved) + ' left on the truck';
+    render('Item ' + code + ' · ' + message);
+  });
+
+  document.querySelector('#warehouse-launch').addEventListener('click', () => demo.showModal());
+  render('');
+}
 </script></body>
 </html>
