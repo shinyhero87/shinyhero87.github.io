@@ -165,6 +165,7 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
  body :is(a,button,summary,[role="button"]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%23d36e41%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%2337261d%22%2F%3E%3C%2Fsvg%3E") 3 2,pointer}
 }
 </style>
+<link rel="stylesheet" href="projects/snake/browser.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -217,8 +218,8 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
               <dt>Key takeaway</dt><dd>Small changes to when input is read, movement is applied, or collisions are checked can change the outcome of a game update.</dd>
             </dl>
           </details>
-          <div class="tagline"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Event handling</span><span class="tag">Linked lists</span></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View completed game &amp; run instructions ↗</a><a class="cardlink" href="https://github.com/DevHelix/CS143-Group-Project" target="_blank" rel="noopener noreferrer">Early team repository ↗</a>
-          <p class="status">Full Java source available · Java 21 desktop application</p>
+          <div class="tagline"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">Event handling</span><span class="tag">Linked lists</span></div><div class="snake-launch"><button type="button" class="btn primary" data-play-snake aria-haspopup="dialog" aria-controls="snake-demo">Play Snake</button></div><a class="cardlink" href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View completed game &amp; run instructions ↗</a><a class="cardlink" href="https://github.com/DevHelix/CS143-Group-Project" target="_blank" rel="noopener noreferrer">Early team repository ↗</a>
+          <p class="status">Play the browser adaptation here · Original Java source available</p>
         </article>
         <article class="card featured"><div class="kicker">Object-oriented programming</div><h3>Warehouse Inventory System</h3><p>Models receiving and shipping pallets using item codes, arrays, and per-item storage limits. Includes a separate assignment test program.</p>
           <details class="project-notes">
@@ -478,6 +479,13 @@ function readProject(card, selection) {
   for (const item of card.querySelectorAll(':scope > p:not(.status), .project-notes dl, a.cardlink, :scope > .status')) {
     body.append(item.cloneNode(true));
   }
+  if (card.querySelector('[data-play-snake]')) {
+    const launch = document.createElement('button');
+    launch.type = 'button'; launch.className = 'btn primary';
+    launch.dataset.playSnake = ''; launch.textContent = 'Play Snake';
+    launch.setAttribute('aria-haspopup', 'dialog'); launch.setAttribute('aria-controls', 'snake-demo');
+    const row = document.createElement('p'); row.append(launch); body.append(row);
+  }
   if (card.querySelector('#warehouse-launch')) {
     const launch = document.createElement('button');
     launch.className = 'btn primary';
@@ -516,5 +524,26 @@ document.getElementById('bench-notebook').addEventListener('click', () => openPr
 for (const tool of document.querySelectorAll('.peg-tool')) {
   tool.addEventListener('click', () => openProjectBook(tool.dataset.tool));
 }
-</script></body>
+</script><dialog id="snake-demo" aria-labelledby="snake-heading">
+  <header><h2 id="snake-heading">Snake Game</h2><form method="dialog"><button class="btn" aria-label="Close Snake">Close</button></form></header>
+  <div class="snake-toolbar">
+    <label>Difficulty <select id="snake-mode"><option value="easy">Easy</option><option value="hard">Hard</option></select></label>
+    <button type="button" id="snake-new" class="btn primary">New game</button>
+    <button type="button" id="snake-pause" class="btn" disabled>Pause</button>
+  </div>
+  <div class="snake-stats"><span>Score: <strong id="snake-score">0</strong></span><span>Best: <strong id="snake-best">0</strong></span><span id="snake-speed">400 ms / move</span></div>
+  <canvas id="snake-board" width="480" height="480" tabindex="0" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-describedby="snake-message snake-help">Snake needs a browser with canvas support.</canvas>
+  <p id="snake-message" role="status" aria-live="polite"></p>
+  <div class="snake-controls" role="group" aria-label="Touch direction controls">
+    <button type="button" class="btn" data-direction="up" aria-label="Move up">↑</button>
+    <button type="button" class="btn" data-direction="left" aria-label="Move left">←</button>
+    <button type="button" class="btn" data-direction="down" aria-label="Move down">↓</button>
+    <button type="button" class="btn" data-direction="right" aria-label="Move right">→</button>
+  </div>
+  <p class="snake-help" id="snake-help">Arrow keys / WASD, swipe, or tap to steer. P to pause. Food earns 10 points. Easy stays at 400 ms; Hard speeds up to 100 ms. Changing difficulty starts a new game. Best score is saved on this browser.</p>
+  <p class="snake-help">Browser adaptation of our Java Swing project. <a href="https://github.com/shinyhero87/shinyhero87.github.io/tree/main/projects/snake" target="_blank" rel="noopener noreferrer">View the original Java source ↗</a></p>
+</dialog>
+<script src="projects/snake/engine.js"></script>
+<script src="projects/snake/browser.js"></script>
+</body>
 </html>
