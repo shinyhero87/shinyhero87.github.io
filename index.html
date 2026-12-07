@@ -140,6 +140,13 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 #project-book :focus-visible{outline:3px solid #9b623a;outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){#project-book[open] .book-spread:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#8a553d,#55372d);border-left:9px solid #462d26;transform-origin:left;animation:open-book .54s ease-out forwards}@keyframes open-book{from{transform:perspective(1000px) rotateY(0)}to{transform:perspective(1000px) rotateY(-92deg);visibility:hidden}}}
 @media(max-width:600px){.book-spread{display:block}.book-index{border-right:0;border-bottom:1px solid #b09b81}.book-page{min-height:0}#book-entries{grid-template-columns:1fr 1fr}.book-index,.book-page{padding:14px}}
+
+.maker img{width:clamp(96px,12vw,144px);height:auto;aspect-ratio:1;flex:none;border:3px solid var(--panel2);box-shadow:0 0 0 1px var(--line)}
+.chapter-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px 3px 0}
+.chapter-tabs button{cursor:pointer;padding:8px 12px;border:1px solid #b89170;border-bottom:0;border-radius:6px 6px 0 0;background:#b89977;color:#322318;font:600 .84rem system-ui}
+.chapter-tabs button[aria-pressed=true]{background:#ebddc7;color:#39291e;box-shadow:inset 0 3px #874c34}
+#project-book #chapter-heading{font:600 .78rem system-ui;color:#79442d;margin:0 0 12px}
+@media(max-width:480px){.chapter-tabs button{padding:8px}.maker{gap:14px}}
 </style>
 </head>
 <body>
@@ -155,7 +162,7 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
   <main class="container">
     <div class="hero workshop-hero" id="home" tabindex="-1">
       <div class="hero-copy">
-        <div class="maker"><img src="assets/blake-headshot.png" width="48" height="48" alt="Blake LaCroix"><span>Blake LaCroix<br><small>Software engineering portfolio</small></span></div>
+        <div class="maker"><img src="assets/blake-headshot.png" width="144" height="144" alt="Blake LaCroix"><span>Blake LaCroix<br><small>Software engineering portfolio</small></span></div>
         <h1>Blake’s<br><em>Workshop.</em></h1>
         <p class="lead">I’m a journeyman machinist, Marine Corps veteran, and computer science student. This is where I share the software I build.</p>
         <a class="bench-link" href="#about">Meet Blake <span aria-hidden="true">↓</span></a>
@@ -298,9 +305,15 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
   </div><div class="dial" aria-hidden="true"><div class="dial-face"><span>0</span><b>BL</b><i></i></div></div></div>
 </dialog>
 <dialog id="project-book" aria-labelledby="book-heading">
+  <div class="chapter-tabs" role="group" aria-label="Notebook chapters">
+    <button type="button" data-chapter="">Index</button>
+    <button type="button" data-chapter="Java">I · Java</button>
+    <button type="button" data-chapter="Swing">II · Swing</button>
+    <button type="button" data-chapter="HTML">III · HTML</button>
+  </div>
   <div class="book-spread">
     <div class="book-index"><h2 id="book-heading">Project notebook</h2><p id="book-count"></p><div id="book-entries" role="group" aria-label="Choose a project"></div></div>
-    <article class="book-page" aria-live="polite"><h3></h3><div class="book-body"></div></article>
+    <article class="book-page" aria-live="polite"><p id="chapter-heading"></p><h3></h3><div class="book-body"></div></article>
   </div>
   <form method="dialog" class="book-close"><button class="btn" autofocus>Close notebook</button></form>
 </dialog>
@@ -458,7 +471,11 @@ function readProject(card, selection) {
     body.append(row);
   }
 }
-function openProjectBook(tool) {
+const chapters = [...projectBook.querySelectorAll('[data-chapter]')];
+function selectChapter(tool) {
+  const active = chapters.find(button => button.dataset.chapter === tool);
+  for (const button of chapters) button.setAttribute('aria-pressed', String(button === active));
+  document.getElementById('chapter-heading').textContent = tool ? 'Chapter ' + active.textContent : 'Project index';
   const cards = portfolioProjects.filter(card => !tool || [...card.querySelectorAll('.tag')].some(tag => tag.textContent === tool));
   entries.replaceChildren();
   projectBook.querySelector('#book-count').textContent = (tool ? tool + ' · ' : '') + cards.length + (cards.length === 1 ? ' project' : ' projects');
@@ -470,6 +487,12 @@ function openProjectBook(tool) {
     entries.append(button);
   }
   readProject(cards[0], entries.firstElementChild);
+}
+for (const button of chapters) {
+  button.addEventListener('click', () => selectChapter(button.dataset.chapter));
+}
+function openProjectBook(tool = '') {
+  selectChapter(tool);
   projectBook.showModal();
 }
 document.getElementById('bench-notebook').addEventListener('click', () => openProjectBook());
