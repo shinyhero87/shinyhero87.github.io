@@ -160,12 +160,9 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 .notebook i{position:absolute;top:0;right:8px;bottom:3px;width:4px;background:#513d30;box-shadow:1px 0 #c79a70}
 @media(prefers-reduced-motion:no-preference){#project-book[open] .book-spread:after{z-index:2;backface-visibility:hidden;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#573a2c 3%,transparent 3.5% 91%,#51392c 91% 93%,transparent 93%),repeating-linear-gradient(36deg,#ffffff08 0 1px,transparent 1px 4px),#965c40}}
 @media(max-width:600px){.book-index{padding-bottom:21px}.book-index:after{left:12px;right:12px;top:auto;bottom:-14px;width:auto;height:28px;background-repeat:repeat-x}.book-page{padding:24px 14px 14px}}
-/* Precision pointer and a compact amber pool of light. */
-#cursor-aura{display:none;position:fixed;left:0;top:0;width:156px;height:156px;pointer-events:none;z-index:2147483646;border-radius:50%;background:radial-gradient(circle,#ffd68e48 0%,#f4ad5c39 18%,#e38b3b20 44%,transparent 72%)}
-@media(pointer:fine) and (prefers-reduced-motion:no-preference){
- body:not(.no-spotlight),body:not(.no-spotlight) dialog{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%2334251e%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m6%206%2011%207-6%202z%22%20fill%3D%22%23ec9864%22%2F%3E%3C%2Fsvg%3E") 3 2,auto}
- body:not(.no-spotlight) :is(a,button,summary,[role="button"]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%23d36e41%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%2337261d%22%2F%3E%3C%2Fsvg%3E") 3 2,pointer}
- body:not(.no-spotlight) #cursor-aura[data-visible]{display:block}
+@media(pointer:fine){
+ body,body dialog{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%2334251e%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m6%206%2011%207-6%202z%22%20fill%3D%22%23ec9864%22%2F%3E%3C%2Fsvg%3E") 3 2,auto}
+ body :is(a,button,summary,[role="button"]){cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%202%2025%2013%2015%2016%2011%2026Z%22%20fill%3D%22%23d36e41%22%20stroke%3D%22%23fff0cf%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%2337261d%22%2F%3E%3C%2Fsvg%3E") 3 2,pointer}
 }
 </style>
 </head>
@@ -362,22 +359,10 @@ dialog::backdrop{background:#261c16a8}.footer{border-color:var(--line)}button:fo
 <script>
 const root=document.documentElement, lightButton=document.getElementById('spotlight-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer: fine)');
-const aura = document.createElement('span');
-aura.id = 'cursor-aura';
-aura.setAttribute('aria-hidden', 'true');
-document.body.append(aura);
 let enabled=!reduced.matches, pending=false, x=innerWidth*.65, y=innerHeight*.22;
 function setLight(){document.body.classList.toggle('no-spotlight',!enabled);lightButton.setAttribute('aria-pressed',String(enabled));lightButton.textContent='Cursor light: '+(enabled?'on':'off');}
 setLight();lightButton.addEventListener('click',()=>{enabled=!enabled;setLight();});
-window.addEventListener('pointermove',event=>{if(!enabled||reduced.matches||!fine.matches)return;if(event.pointerType==='touch')return;
-const layer=event.target.closest?.('dialog[open]') || document.body;
-if(aura.parentNode!==layer)layer.append(aura);
-aura.setAttribute('data-visible','');
-x=event.clientX;y=event.clientY;if(!pending){pending=true;requestAnimationFrame(()=>{aura.style.transform='translate3d('+(x-78)+'px,'+(y-78)+'px,0)';root.style.setProperty('--mouse-x',x+'px');root.style.setProperty('--mouse-y',y+'px');pending=false;});}},{passive:true});
-function hideAura(){aura.removeAttribute('data-visible');}
-document.addEventListener('pointerout',event=>{if(!event.relatedTarget)hideAura();});
-window.addEventListener('blur',hideAura);
-document.addEventListener('close',hideAura,true);
+window.addEventListener('pointermove',event=>{if(!enabled||reduced.matches||!fine.matches)return;x=event.clientX;y=event.clientY;if(!pending){pending=true;requestAnimationFrame(()=>{root.style.setProperty('--mouse-x',x+'px');root.style.setProperty('--mouse-y',y+'px');pending=false;});}},{passive:true});
 reduced.addEventListener('change',()=>{enabled=!reduced.matches;setLight();});
 const versions=document.getElementById('versions'),travel=document.getElementById('time-travel');
 travel.addEventListener('click',()=>versions.showModal());document.getElementById('close-versions').addEventListener('click',()=>versions.close());
