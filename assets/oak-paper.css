@@ -103,8 +103,8 @@ body{
   background-size:7px 9px,11px 13px;
 }
 .maker{gap:24px;align-items:center}
-.portrait-print{position:relative;display:block;flex:none;width:164px;padding:8px 8px 20px;background:#fffcf3;border:1px solid #b8ad967a;border-radius:2px 3px 2px 4px;box-shadow:2px 4px 0 #c6baa52b;transform:rotate(-3deg)}
-.maker .portrait-print img{display:block;width:146px;height:156px;max-width:100%;aspect-ratio:auto;object-fit:cover;object-position:center 20%;border:0;border-radius:1px;box-shadow:none}
+.portrait-print{position:relative;display:block;flex:none;width:198px;padding:8px 8px 20px;background:#fffcf3;border:1px solid #b8ad967a;border-radius:2px 3px 2px 4px;box-shadow:2px 4px 0 #c6baa52b;transform:rotate(-3deg)}
+.maker .portrait-print img{display:block;width:180px;height:190px;max-width:100%;aspect-ratio:auto;object-fit:cover;object-position:center 20%;border:0;border-radius:1px;box-shadow:none}
 .portrait-print:before{content:"";position:absolute;z-index:1;top:-9px;left:49px;width:66px;height:21px;background:#d5d9bba6;border-left:1px dashed #a9af9070;border-right:1px dashed #a9af9070;transform:rotate(7deg);pointer-events:none}
 .portrait-print:after{content:"";position:absolute;left:16px;right:25px;bottom:8px;height:2px;border-bottom:1px solid #9c9e8370;transform:rotate(-1deg);pointer-events:none}
 .maker>span:last-child{font-size:.91rem;line-height:1.7}
