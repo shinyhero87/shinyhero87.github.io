@@ -164,3 +164,8 @@ section > h2,
 }
 .workshop-hero h1,#welcome h2{line-height:1.08}
 section > h2{line-height:1.25}
+/* increase size of header name Blake Lacroix*/
+.brand {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: 0.025em;
+}
