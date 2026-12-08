@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bangers&display=swap");
 /* Portfolio v4: Oak & Paper — a quieter, Japandi-inspired workshop. */
 :root{color-scheme:light;--bg:#f5f1e8;--panel:#faf7f0;--panel2:#eae4d7;--text:#302f29;--muted:#625e53;--line:#cdc5b6;--mint:#4f6348;--blue:#4f6348;--ink-on-accent:#fffdf5;--wood:#d5b98f;--glow:transparent}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);cursor:auto}
@@ -139,3 +140,27 @@ dialog{border-radius:5px 9px 6px 8px/8px 4px 9px 5px}
 .version-card{border-radius:3px 7px 4px 6px}
 @media(max-width:800px){.workshop-hero{padding-top:44px}.maker{gap:22px}.portrait-print{width:144px;padding:7px 7px 18px}.maker .portrait-print img{width:128px;height:136px}.portrait-print:before{left:40px;width:60px}.maker>span:last-child{font-size:.86rem}}
 @media(max-width:420px){.maker{gap:17px}.portrait-print{width:128px}.maker .portrait-print img{width:112px;height:124px}.portrait-print:before{left:33px;width:56px}.maker>span:last-child{font-size:.82rem}.maker small{font-size:.72rem}}
+
+/* Mid-century sign-painter display lettering. Keep reading text unchanged. */
+:root{
+  --font-display: "Bangers", "Noto Serif", Georgia, serif;
+  --vintage-red: #a34b32;
+}
+.brand,
+.workshop-hero h1,
+section > h2,
+.bench-panel h2,
+#welcome h2{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-style:normal;
+  text-transform:uppercase;
+  letter-spacing:.025em;
+  color:var(--vintage-red);
+}
+.brand span,.workshop-hero h1 em,#welcome h2 em{
+  color:inherit;
+  font-style:normal;
+}
+.workshop-hero h1,#welcome h2{line-height:1.08}
+section > h2{line-height:1.25}
